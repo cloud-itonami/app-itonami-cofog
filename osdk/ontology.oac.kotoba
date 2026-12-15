@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cofog
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.cofogservicecatalogue.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cofog")
+  (:iri-base "https://itonami.cloud/ns/cofog-service-catalogue#")
+
+  (class :cofog-service-catalogue/ServiceActor
+    (:extends [:kotoba/Resource])
+    (:implements [:cofog-service-catalogue/DomainGovernedArtifact])
+    (:primary-key :cofog-service-catalogue/entityId)
+    (:required [:cofog-service-catalogue/entityId :cofog-service-catalogue/cofogCode :cofog-service-catalogue/slug :cofog-service-catalogue/originType :cofog-service-catalogue/implementationStatus :cofog-service-catalogue/isOperational :cofog-service-catalogue/lastCataloguedAt])
+    (:invariant "Every ServiceActor must have a valid COFOG code matching the UN COFOG classification structure; no two actors may share the same cofogCode w")
+    (:meaning "Catalogue of all COFOG-coded public-service actors, both legacy and migrated"))
+
+  (class :cofog-service-catalogue/GovernanceComponent
+    (:extends [:kotoba/Resource])
+    (:implements [:cofog-service-catalogue/DomainGovernedArtifact])
+    (:primary-key :cofog-service-catalogue/entityId)
+    (:required [:cofog-service-catalogue/entityId :cofog-service-catalogue/componentCode :cofog-service-catalogue/componentName :cofog-service-catalogue/hasKotodamaManifest :cofog-service-catalogue/hasPolicyEdn :cofog-service-catalogue/hasAuthorityRegistry :cofog-service-catalogue/registeredAt])
+    (:invariant "Each GovernanceComponent must have a unique componentCode; component codes must follow the COFOG hierarchical numbering (e.g. 0111 is a chil")
+    (:meaning "Hierarchical tree of governance components organized by COFOG group codes"))
+
+  (class :cofog-service-catalogue/EtzhayyimLegacyService
+    (:extends [:kotoba/Resource])
+    (:implements [:cofog-service-catalogue/DomainGovernedArtifact])
+    (:primary-key :cofog-service-catalogue/entityId)
+    (:required [:cofog-service-catalogue/entityId :cofog-service-catalogue/legacyServiceName :cofog-service-catalogue/cofogCode :cofog-service-catalogue/frozenAt :cofog-service-catalogue/hasMigrationTarget :cofog-service-catalogue/migrationTargetId])
+    (:invariant "A frozen EtzhayyimLegacyService may have at most one migration target ServiceActor; the migration target must share the same cofogCode as th")
+    (:meaning "Boundary between frozen etzhayyim legacy services and their TS-native replacements"))
+
+  (class :cofog-service-catalogue/AuthorityPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:cofog-service-catalogue/DomainGovernedArtifact])
+    (:primary-key :cofog-service-catalogue/entityId)
+    (:required [:cofog-service-catalogue/entityId :cofog-service-catalogue/policyType :cofog-service-catalogue/policyEdnPath :cofog-service-catalogue/isActive :cofog-service-catalogue/enforcedAt :cofog-service-catalogue/providerCount])
+    (:invariant "An AuthorityPolicy must be associated with exactly one GovernanceComponent; if isActive is true, providerCount must be greater than zero.")
+    (:meaning "Governance policy layer that controls access and operation within COFOG components"))
+
+  (class :cofog-service-catalogue/KotodamaManifest
+    (:extends [:kotoba/Resource])
+    (:implements [:cofog-service-catalogue/DomainGovernedArtifact])
+    (:primary-key :cofog-service-catalogue/entityId)
+    (:required [:cofog-service-catalogue/entityId :cofog-service-catalogue/manifestPath :cofog-service-catalogue/componentCode :cofog-service-catalogue/schemaVersion :cofog-service-catalogue/isValid :cofog-service-catalogue/validatedAt])
+    (:invariant "A KotodamaManifest must reference exactly one GovernanceComponent; if isValid is true, validatedAt must be non-null and schemaVersion must b")
+    (:meaning "S-form ontology specification layer declared via kotodama.jsonld manifests"))
+
+  (class :cofog-service-catalogue/ArchitectureDecisionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:cofog-service-catalogue/DomainGovernedArtifact])
+    (:primary-key :cofog-service-catalogue/entityId)
+    (:required [:cofog-service-catalogue/entityId :cofog-service-catalogue/adrNumber :cofog-service-catalogue/adrTitle :cofog-service-catalogue/adrPath :cofog-service-catalogue/isAccepted :cofog-service-catalogue/acceptedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An ADR document within a COFOG component that records a significant architectural or governance decision."))
+
+  (relation :cofog-service-catalogue/cofogCodeToServiceActor
+    (:from :cofog-service-catalogue/GovernanceComponent)
+    (:to :cofog-service-catalogue/ServiceActor)
+    (:foreign-key :cofog-service-catalogue/entityId))
+
+  (relation :cofog-service-catalogue/legacyServiceMigration
+    (:from :cofog-service-catalogue/EtzhayyimLegacyService)
+    (:to :cofog-service-catalogue/ServiceActor)
+    (:foreign-key :cofog-service-catalogue/entityId))
+
+  (relation :cofog-service-catalogue/componentHasPolicy
+    (:from :cofog-service-catalogue/GovernanceComponent)
+    (:to :cofog-service-catalogue/AuthorityPolicy)
+    (:foreign-key :cofog-service-catalogue/entityId))
+
+  (relation :cofog-service-catalogue/componentHasManifest
+    (:from :cofog-service-catalogue/GovernanceComponent)
+    (:to :cofog-service-catalogue/KotodamaManifest)
+    (:foreign-key :cofog-service-catalogue/entityId))
+
+  (relation :cofog-service-catalogue/componentHasAdr
+    (:from :cofog-service-catalogue/GovernanceComponent)
+    (:to :cofog-service-catalogue/ArchitectureDecisionRecord)
+    (:foreign-key :cofog-service-catalogue/entityId))
+
+  (action :cofog-service-catalogue/register-service-actor
+    (:target :cofog-service-catalogue/ServiceActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new COFOG-coded service actor entry in the catalogue, linking it to its governance component and COFOG classification code."))
+
+  (action :cofog-service-catalogue/freeze-legacy-service
+    (:target :cofog-service-catalogue/EtzhayyimLegacyService)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Freeze an etzhayyim legacy service into the catalogue, recording its COFOG code and marking it as non-operational."))
+
+  (action :cofog-service-catalogue/validate-kotodama-manifest
+    (:target :cofog-service-catalogue/KotodamaManifest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run schema validation against a kotodama.jsonld manifest and update its validity status and validation timestamp."))
+
+  (action :cofog-service-catalogue/accept-architecture-decision
+    (:target :cofog-service-catalogue/ArchitectureDecisionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark an ADR as accepted, recording the acceptance timestamp and updating the governance component's decision log."))
+
+  (action :cofog-service-catalogue/activate-authority-policy
+    (:target :cofog-service-catalogue/AuthorityPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activate a governance policy for a component, validating provider registrations and updating the enforcement timestamp."))
+
+)
