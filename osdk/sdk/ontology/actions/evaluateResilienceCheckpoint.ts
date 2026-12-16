@@ -8,14 +8,26 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace freezeLegacyService {
+export namespace evaluateResilienceCheckpoint {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    cofogCode: {
-      displayName: 'CofogCode';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    checkpointName: {
+      displayName: 'CheckpointName';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    coverageRatio: {
+      displayName: 'CoverageRatio';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,32 +53,38 @@ export namespace freezeLegacyService {
       nullable: false;
       type: 'string';
     };
-    frozenAt: {
-      displayName: 'FrozenAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    hasMigrationTarget: {
-      displayName: 'HasMigrationTarget';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    legacyServiceName: {
-      displayName: 'LegacyServiceName';
+    isPassive: {
+      displayName: 'IsPassive';
       multiplicity: false;
       nullable: false;
+      type: 'boolean';
+    };
+    lastEvaluated: {
+      displayName: 'LastEvaluated';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    maturityLevel: {
+      displayName: 'MaturityLevel';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    migrationTargetId: {
-      displayName: 'MigrationTargetId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,10 +104,14 @@ export namespace freezeLegacyService {
   };
 
   /**
-   * Freeze an etzhayyim legacy service into the catalogue, recording its COFOG code and marking it as non-operational.
+   * Run a passive-resilience coverage evaluation and update the coverage ratio and last-evaluated timestamp.
    */
   export interface Params {
-    readonly cofogCode: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly checkpointName: ActionParam.PrimitiveType<'string'>;
+
+    readonly coverageRatio: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,15 +121,17 @@ export namespace freezeLegacyService {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly frozenAt: ActionParam.PrimitiveType<'timestamp'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hasMigrationTarget?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isPassive: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly legacyServiceName: ActionParam.PrimitiveType<'string'>;
+    readonly lastEvaluated?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly migrationTargetId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly maturityLevel?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +141,71 @@ export namespace freezeLegacyService {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Freeze an etzhayyim legacy service into the catalogue, recording its COFOG code and marking it as non-operational.
+     * Run a passive-resilience coverage evaluation and update the coverage ratio and last-evaluated timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: freezeLegacyService.Params,
+      args: evaluateResilienceCheckpoint.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<freezeLegacyService.Params>,
+      args: ReadonlyArray<evaluateResilienceCheckpoint.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Freeze an etzhayyim legacy service into the catalogue, recording its COFOG code and marking it as non-operational.
+ * Run a passive-resilience coverage evaluation and update the coverage ratio and last-evaluated timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} cofogCode
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} checkpointName
+ * @param {ActionParam.PrimitiveType<"double">} coverageRatio
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} frozenAt
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [hasMigrationTarget]
- * @param {ActionParam.PrimitiveType<"string">} legacyServiceName
- * @param {ActionParam.PrimitiveType<"string">} [migrationTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} isPassive
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastEvaluated]
+ * @param {ActionParam.PrimitiveType<"string">} [maturityLevel]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface freezeLegacyService extends ActionDefinition<freezeLegacyService.Signatures> {
+export interface evaluateResilienceCheckpoint extends ActionDefinition<evaluateResilienceCheckpoint.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'freezeLegacyService';
-    description: 'Freeze an etzhayyim legacy service into the catalogue, recording its COFOG code and marking it as non-operational.';
-    displayName: 'Freeze Legacy Service';
+    apiName: 'evaluateResilienceCheckpoint';
+    description: 'Run a passive-resilience coverage evaluation and update the coverage ratio and last-evaluated timestamp.';
+    displayName: 'Evaluate Resilience Checkpoint';
     modifiedEntities: {
-      EtzhayyimLegacyService: {
+      ResilienceCheckpoint: {
         created: true;
         modified: false;
       };
     };
-    parameters: freezeLegacyService.ParamsDefinition;
-    rid: 'ri.action.freeze-legacy-service';
+    parameters: evaluateResilienceCheckpoint.ParamsDefinition;
+    rid: 'ri.action.evaluate-resilience-checkpoint';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'freeze-legacy-service';
+    unsanitizedApiName: 'evaluate-resilience-checkpoint';
 
-    signatures: freezeLegacyService.Signatures;
+    signatures: evaluateResilienceCheckpoint.Signatures;
   };
-  apiName: 'freezeLegacyService';
+  apiName: 'evaluateResilienceCheckpoint';
   type: 'action';
-  unsanitizedApiName: 'freeze-legacy-service';
+  unsanitizedApiName: 'evaluate-resilience-checkpoint';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const freezeLegacyService: freezeLegacyService = {
-  apiName: 'freezeLegacyService',
+export const evaluateResilienceCheckpoint: evaluateResilienceCheckpoint = {
+  apiName: 'evaluateResilienceCheckpoint',
   type: 'action',
-  unsanitizedApiName: 'freeze-legacy-service',
+  unsanitizedApiName: 'evaluate-resilience-checkpoint',
   osdkMetadata: $osdkMetadata,
 };

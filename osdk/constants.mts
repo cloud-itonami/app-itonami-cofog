@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.cofogservicecatalogue" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCofog" as const;
 export const ONTOLOGY_DISPLAY_NAME = "COFOG Service Actor Catalogue" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for cataloguing UN COFOG-coded public-service actors, their legacy etzhayyim origins, TS-native migration targets, and governance components across the cloud-itonami workspace." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "Ontology for the UN COFOG-coded inventory of public-service actors, tracking legacy etzhayyim services, their TS-native migration targets, and the governance policies that bind them." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "cofogServiceCatalogueToRepositoryAnchor",
+    "fromObject": "ServiceActor",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "cofogServiceCatalogueToCanonicalParent",
+    "fromObject": "ServiceActor",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 103 as const;
 export const SDK_PACKAGE_NAME = "@itonami/cofog-service-catalogue-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -18,31 +40,31 @@ export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
   "ServiceActor": "entityId",
-  "GovernanceComponent": "entityId",
-  "EtzhayyimLegacyService": "entityId",
-  "AuthorityPolicy": "entityId",
-  "KotodamaManifest": "entityId",
-  "ArchitectureDecisionRecord": "entityId"
+  "CofogClassification": "entityId",
+  "GovernancePolicy": "entityId",
+  "ComponentManifest": "entityId",
+  "AuthorityRegistry": "entityId",
+  "ResilienceCheckpoint": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
   "register-service-actor": {
     "objectType": "ServiceActor",
     "primaryKey": "entityId"
   },
-  "freeze-legacy-service": {
-    "objectType": "EtzhayyimLegacyService",
+  "promote-migration-status": {
+    "objectType": "ServiceActor",
     "primaryKey": "entityId"
   },
-  "validate-kotodama-manifest": {
-    "objectType": "KotodamaManifest",
+  "validate-governance-policy": {
+    "objectType": "GovernancePolicy",
     "primaryKey": "entityId"
   },
-  "accept-architecture-decision": {
-    "objectType": "ArchitectureDecisionRecord",
+  "activate-authority-registry": {
+    "objectType": "AuthorityRegistry",
     "primaryKey": "entityId"
   },
-  "activate-authority-policy": {
-    "objectType": "AuthorityPolicy",
+  "evaluate-resilience-checkpoint": {
+    "objectType": "ResilienceCheckpoint",
     "primaryKey": "entityId"
   }
 } as const;

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GovernanceComponent } from './GovernanceComponent.js';
+import type { ServiceActor } from './ServiceActor.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,50 +15,47 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ArchitectureDecisionRecord {
+export namespace ResilienceCheckpoint {
   export type PropertyKeys =
-    | 'acceptedAt'
-    | 'adrNumber'
-    | 'adrPath'
-    | 'adrTitle'
+    | 'canonicalTargetId'
+    | 'checkpointName'
+    | 'coverageRatio'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAccepted'
+    | 'isPassive'
+    | 'lastEvaluated'
+    | 'maturityLevel'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governanceComponent: $SingleLinkAccessor<GovernanceComponent>;
+    readonly monitoredActor: $SingleLinkAccessor<ServiceActor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AcceptedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly acceptedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AdrNumber'
+     *   display name: 'CheckpointName'
      */
-    readonly adrNumber: $PropType['integer'] | undefined;
+    readonly checkpointName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AdrPath'
+     *   display name: 'CoverageRatio'
      */
-    readonly adrPath: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AdrTitle'
-     */
-    readonly adrTitle: $PropType['string'] | undefined;
+    readonly coverageRatio: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +89,33 @@ export namespace ArchitectureDecisionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsAccepted'
+     *   display name: 'IsPassive'
      */
-    readonly isAccepted: $PropType['boolean'] | undefined;
+    readonly isPassive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastEvaluated'
+     */
+    readonly lastEvaluated: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MaturityLevel'
+     */
+    readonly maturityLevel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +131,35 @@ export namespace ArchitectureDecisionRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ArchitectureDecisionRecord, ArchitectureDecisionRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<ResilienceCheckpoint, ResilienceCheckpoint.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ArchitectureDecisionRecord.Props = keyof ArchitectureDecisionRecord.Props,
-  > = $Osdk.Instance<ArchitectureDecisionRecord, OPTIONS, K>;
+    K extends keyof ResilienceCheckpoint.Props = keyof ResilienceCheckpoint.Props,
+  > = $Osdk.Instance<ResilienceCheckpoint, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ArchitectureDecisionRecord.Props = keyof ArchitectureDecisionRecord.Props,
+    K extends keyof ResilienceCheckpoint.Props = keyof ResilienceCheckpoint.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ArchitectureDecisionRecord extends $ObjectTypeDefinition {
+export interface ResilienceCheckpoint extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ArchitectureDecisionRecord';
+  apiName: 'ResilienceCheckpoint';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ArchitectureDecisionRecord.ObjectSet;
-    props: ArchitectureDecisionRecord.Props;
-    linksType: ArchitectureDecisionRecord.Links;
-    strictProps: ArchitectureDecisionRecord.StrictProps;
+    objectSet: ResilienceCheckpoint.ObjectSet;
+    props: ResilienceCheckpoint.Props;
+    linksType: ResilienceCheckpoint.Links;
+    strictProps: ResilienceCheckpoint.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'ArchitectureDecisionRecord';
-    description: 'An ADR document within a COFOG component that records a significant architectural or governance decision.';
-    displayName: 'Architecture Decision Record';
+    apiName: 'ResilienceCheckpoint';
+    description: 'A checkpoint record tracking the passive-resilience coverage state of a service actor or component against ADR-defined recovery points.';
+    displayName: 'Resilience Checkpoint';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +167,13 @@ export interface ArchitectureDecisionRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governanceComponent: $ObjectMetadata.Link<GovernanceComponent, false>;
+      monitoredActor: $ObjectMetadata.Link<ServiceActor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,27 +182,21 @@ export interface ArchitectureDecisionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AcceptedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      acceptedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AdrNumber'
+       *   display name: 'CheckpointName'
        */
-      adrNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      checkpointName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AdrPath'
+       *   display name: 'CoverageRatio'
        */
-      adrPath: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AdrTitle'
-       */
-      adrTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      coverageRatio: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +230,33 @@ export interface ArchitectureDecisionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAccepted'
+       *   display name: 'IsPassive'
        */
-      isAccepted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isPassive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastEvaluated'
+       */
+      lastEvaluated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MaturityLevel'
+       */
+      maturityLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,7 +270,7 @@ export interface ArchitectureDecisionRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ArchitectureDecisionRecord';
+    rid: 'ri.ResilienceCheckpoint';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -239,13 +278,13 @@ export interface ArchitectureDecisionRecord extends $ObjectTypeDefinition {
   };
 }
 
-export const ArchitectureDecisionRecord = {
+export const ResilienceCheckpoint = {
   type: 'object',
-  apiName: 'ArchitectureDecisionRecord',
+  apiName: 'ResilienceCheckpoint',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ArchitectureDecisionRecord',
+    rid: 'ri.ResilienceCheckpoint',
   },
-} satisfies ArchitectureDecisionRecord & { internalDoNotUseMetadata: { rid: string } } as ArchitectureDecisionRecord;
+} satisfies ResilienceCheckpoint & { internalDoNotUseMetadata: { rid: string } } as ResilienceCheckpoint;

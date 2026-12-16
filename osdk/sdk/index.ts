@@ -1,9 +1,9 @@
 export {
-  acceptArchitectureDecision,
-  activateAuthorityPolicy,
-  freezeLegacyService,
+  activateAuthorityRegistry,
+  evaluateResilienceCheckpoint,
+  promoteMigrationStatus,
   registerServiceActor,
-  validateKotodamaManifest,
+  validateGovernancePolicy,
 } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
@@ -11,11 +11,13 @@ export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  ArchitectureDecisionRecord,
-  AuthorityPolicy,
-  EtzhayyimLegacyService,
-  GovernanceComponent,
-  KotodamaManifest,
+  AuthorityRegistry,
+  CofogClassification,
+  ComponentManifest,
+  RepositoryAnchor,
+  GovernancePolicy,
+  SekaiShushuDomain,
+  ResilienceCheckpoint,
   ServiceActor,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

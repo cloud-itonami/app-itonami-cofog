@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GovernanceComponent } from './GovernanceComponent.js';
+import type { GovernancePolicy } from './GovernancePolicy.js';
+import type { ServiceActor } from './ServiceActor.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace KotodamaManifest {
+export namespace ComponentManifest {
   export type PropertyKeys =
-    | 'componentCode'
+    | 'canonicalTargetId'
+    | 'componentId'
     | 'createdAt'
+    | 'dependencyCount'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isValid'
-    | 'manifestPath'
-    | 'schemaVersion'
+    | 'hasImplementation'
+    | 'lastSynced'
+    | 'manifestVersion'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governanceComponent: $SingleLinkAccessor<GovernanceComponent>;
+    readonly declaringManifest: $SingleLinkAccessor<ServiceActor>;
+    readonly governingPolicies: GovernancePolicy.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComponentCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly componentCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ComponentId'
+     */
+    readonly componentId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DependencyCount'
+     */
+    readonly dependencyCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -74,21 +91,33 @@ export namespace KotodamaManifest {
     /**
      *   property status: active
      *
-     *   display name: 'IsValid'
+     *   display name: 'HasImplementation'
      */
-    readonly isValid: $PropType['boolean'] | undefined;
+    readonly hasImplementation: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ManifestPath'
+     *   display name: 'LastSynced'
      */
-    readonly manifestPath: $PropType['string'] | undefined;
+    readonly lastSynced: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SchemaVersion'
+     *   display name: 'ManifestVersion'
      */
-    readonly schemaVersion: $PropType['string'] | undefined;
+    readonly manifestVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -98,47 +127,41 @@ export namespace KotodamaManifest {
     /**
      *   property status: active
      *
-     *   display name: 'ValidatedAt'
-     */
-    readonly validatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<KotodamaManifest, KotodamaManifest.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<ComponentManifest, ComponentManifest.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof KotodamaManifest.Props = keyof KotodamaManifest.Props,
-  > = $Osdk.Instance<KotodamaManifest, OPTIONS, K>;
+    K extends keyof ComponentManifest.Props = keyof ComponentManifest.Props,
+  > = $Osdk.Instance<ComponentManifest, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof KotodamaManifest.Props = keyof KotodamaManifest.Props,
+    K extends keyof ComponentManifest.Props = keyof ComponentManifest.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface KotodamaManifest extends $ObjectTypeDefinition {
+export interface ComponentManifest extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'KotodamaManifest';
+  apiName: 'ComponentManifest';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: KotodamaManifest.ObjectSet;
-    props: KotodamaManifest.Props;
-    linksType: KotodamaManifest.Links;
-    strictProps: KotodamaManifest.StrictProps;
+    objectSet: ComponentManifest.ObjectSet;
+    props: ComponentManifest.Props;
+    linksType: ComponentManifest.Links;
+    strictProps: ComponentManifest.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'KotodamaManifest';
-    description: 'A kotodama.jsonld manifest file that declares the S-form ontology specification for a COFOG component.';
-    displayName: 'Kotodama Manifest';
+    apiName: 'ComponentManifest';
+    description: "A kotodama.jsonld manifest that declares a component's identity, dependencies, and governance bindings within the COFOG catalogue tree.";
+    displayName: 'Component Manifest';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +169,14 @@ export interface KotodamaManifest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governanceComponent: $ObjectMetadata.Link<GovernanceComponent, false>;
+      declaringManifest: $ObjectMetadata.Link<ServiceActor, false>;
+      governingPolicies: $ObjectMetadata.Link<GovernancePolicy, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +185,27 @@ export interface KotodamaManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ComponentCode'
+       *   display name: 'CanonicalTargetId'
        */
-      componentCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ComponentId'
+       */
+      componentId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DependencyCount'
+       */
+      dependencyCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,21 +233,33 @@ export interface KotodamaManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsValid'
+       *   display name: 'HasImplementation'
        */
-      isValid: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hasImplementation: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ManifestPath'
+       *   display name: 'LastSynced'
        */
-      manifestPath: $PropertyDef<'string', 'nullable', 'single'>;
+      lastSynced: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SchemaVersion'
+       *   display name: 'ManifestVersion'
        */
-      schemaVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      manifestVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,17 +269,11 @@ export interface KotodamaManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ValidatedAt'
-       */
-      validatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.KotodamaManifest';
+    rid: 'ri.ComponentManifest';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -239,13 +281,13 @@ export interface KotodamaManifest extends $ObjectTypeDefinition {
   };
 }
 
-export const KotodamaManifest = {
+export const ComponentManifest = {
   type: 'object',
-  apiName: 'KotodamaManifest',
+  apiName: 'ComponentManifest',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.KotodamaManifest',
+    rid: 'ri.ComponentManifest',
   },
-} satisfies KotodamaManifest & { internalDoNotUseMetadata: { rid: string } } as KotodamaManifest;
+} satisfies ComponentManifest & { internalDoNotUseMetadata: { rid: string } } as ComponentManifest;

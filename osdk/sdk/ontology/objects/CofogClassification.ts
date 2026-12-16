@@ -15,32 +15,53 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EtzhayyimLegacyService {
+export namespace CofogClassification {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'cofogCode'
+    | 'cofogLabel'
+    | 'cofogLevel'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'frozenAt'
     | 'governanceStatus'
-    | 'hasMigrationTarget'
-    | 'legacyServiceName'
-    | 'migrationTargetId'
+    | 'isLeaf'
+    | 'ontologyVerificationState'
+    | 'parentCode'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly migrationTargets: ServiceActor.ObjectSet;
+    readonly classification: $SingleLinkAccessor<ServiceActor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CofogCode'
      */
     readonly cofogCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CofogLabel'
+     */
+    readonly cofogLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CofogLevel'
+     */
+    readonly cofogLevel: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +89,33 @@ export namespace EtzhayyimLegacyService {
     /**
      *   property status: active
      *
-     *   display name: 'FrozenAt'
-     */
-    readonly frozenAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HasMigrationTarget'
+     *   display name: 'IsLeaf'
      */
-    readonly hasMigrationTarget: $PropType['boolean'] | undefined;
+    readonly isLeaf: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LegacyServiceName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly legacyServiceName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MigrationTargetId'
+     *   display name: 'ParentCode'
      */
-    readonly migrationTargetId: $PropType['string'] | undefined;
+    readonly parentCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +131,35 @@ export namespace EtzhayyimLegacyService {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EtzhayyimLegacyService, EtzhayyimLegacyService.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<CofogClassification, CofogClassification.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EtzhayyimLegacyService.Props = keyof EtzhayyimLegacyService.Props,
-  > = $Osdk.Instance<EtzhayyimLegacyService, OPTIONS, K>;
+    K extends keyof CofogClassification.Props = keyof CofogClassification.Props,
+  > = $Osdk.Instance<CofogClassification, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EtzhayyimLegacyService.Props = keyof EtzhayyimLegacyService.Props,
+    K extends keyof CofogClassification.Props = keyof CofogClassification.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EtzhayyimLegacyService extends $ObjectTypeDefinition {
+export interface CofogClassification extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EtzhayyimLegacyService';
+  apiName: 'CofogClassification';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EtzhayyimLegacyService.ObjectSet;
-    props: EtzhayyimLegacyService.Props;
-    linksType: EtzhayyimLegacyService.Links;
-    strictProps: EtzhayyimLegacyService.StrictProps;
+    objectSet: CofogClassification.ObjectSet;
+    props: CofogClassification.Props;
+    linksType: CofogClassification.Links;
+    strictProps: CofogClassification.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'EtzhayyimLegacyService';
-    description: 'A legacy service extracted from the etzhayyim codebase, frozen as a catalogue entry with no active implementation.';
-    displayName: 'Etzhayyim Legacy Service';
+    apiName: 'CofogClassification';
+    description: 'A UN COFOG functional classification node used to categorise service actors by government function.';
+    displayName: 'COFOG Classification';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +167,13 @@ export interface EtzhayyimLegacyService extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      migrationTargets: $ObjectMetadata.Link<ServiceActor, true>;
+      classification: $ObjectMetadata.Link<ServiceActor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,27 @@ export interface EtzhayyimLegacyService extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CofogCode'
        */
       cofogCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CofogLabel'
+       */
+      cofogLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CofogLevel'
+       */
+      cofogLevel: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +230,33 @@ export interface EtzhayyimLegacyService extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FrozenAt'
-       */
-      frozenAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HasMigrationTarget'
+       *   display name: 'IsLeaf'
        */
-      hasMigrationTarget: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isLeaf: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LegacyServiceName'
+       *   display name: 'OntologyVerificationState'
        */
-      legacyServiceName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MigrationTargetId'
+       *   display name: 'ParentCode'
        */
-      migrationTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      parentCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,7 +270,7 @@ export interface EtzhayyimLegacyService extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.EtzhayyimLegacyService';
+    rid: 'ri.CofogClassification';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -239,13 +278,13 @@ export interface EtzhayyimLegacyService extends $ObjectTypeDefinition {
   };
 }
 
-export const EtzhayyimLegacyService = {
+export const CofogClassification = {
   type: 'object',
-  apiName: 'EtzhayyimLegacyService',
+  apiName: 'CofogClassification',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EtzhayyimLegacyService',
+    rid: 'ri.CofogClassification',
   },
-} satisfies EtzhayyimLegacyService & { internalDoNotUseMetadata: { rid: string } } as EtzhayyimLegacyService;
+} satisfies CofogClassification & { internalDoNotUseMetadata: { rid: string } } as CofogClassification;

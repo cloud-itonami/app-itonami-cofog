@@ -1,0 +1,630 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-cofog
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.cofogservicecatalogue.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-cofog")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 103)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 6121)
+    (:md/sha256 "7cf0dae136ce0cc7d25e368b9fdf3ff1adf1fb80dddfb746411d82fe3066d5b6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "appview/README.md")
+    (:md/role :readme)
+    (:md/bytes 10384)
+    (:md/sha256 "daddd022a2a81dc389bf225bc48ca39b478675def70f7a7444665e6df6be173a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "appview/cofog-0220-civil-component/MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 2008)
+    (:md/sha256 "09db6ffa0ec0ddbeb6a9f2349df2f32658ffa1b66a1fe98912cea4d092efd6be"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "appview/cofog-0220-civil-component/README.md")
+    (:md/role :readme)
+    (:md/bytes 3813)
+    (:md/sha256 "ad353dd7b0846502d88a50f0998cf9b6688b199a52c07a9917e756a0f1a8add7"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "appview/cofog-0220-civil-component/docs/adr/0001-passive-civil-defense-r0.md")
+    (:md/role :adr)
+    (:md/bytes 2435)
+    (:md/sha256 "aef6ab079acf8759faf2ee009c02a84a962c04d051d6e2296406a502d73144cb"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "appview/cofog-0220-civil-component/docs/adr/0002-r1-r2-governed-relay-boundary.md")
+    (:md/role :adr)
+    (:md/bytes 2016)
+    (:md/sha256 "a958fa305100597298c420c8f9e35f3948b8afc85e2eaa6340386c5ee34c5a2f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "appview/cofog-0220-civil-component/docs/adr/0003-kotoba-governed-relay.md")
+    (:md/role :adr)
+    (:md/bytes 2287)
+    (:md/sha256 "aac1a6e82a16edcd0b1bd58ea01b24dfdcbaaa0ead6056deb8a4ee2903835793"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "appview/cofog-0220-civil-component/docs/adr/0004-passive-resilience-coverage.md")
+    (:md/role :adr)
+    (:md/bytes 1833)
+    (:md/sha256 "723b022038aeb347e8ab44683d39cc8871711e605e2582c5f1f903aa04369817"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0111-executive-legislative-4pjejbgz/README.md")
+    (:md/role :readme)
+    (:md/bytes 533)
+    (:md/sha256 "46cb2df909a240940ceb2dda5dcfb289e930471a09f511b21b8033a48bc42d0d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-10
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0112-foreign-economic-aid-3p5rffuh/README.md")
+    (:md/role :readme)
+    (:md/bytes 520)
+    (:md/sha256 "fc9b2c7e0b3f5969cf18dfc2e7803f7cc9d3fad92f0126941c4618525c00b842"))
+
+  (instance :gov/DocumentationArtifact :md/doc-11
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0113-general-services-xzv5cc28/README.md")
+    (:md/role :readme)
+    (:md/bytes 512)
+    (:md/sha256 "6469a566005fed8d0c6a67bf8eac005676c58354fd5e969f1eea02360ee84744"))
+
+  (instance :gov/DocumentationArtifact :md/doc-12
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0121-r-d-general-public-services-3x6dqmcq/README.md")
+    (:md/role :readme)
+    (:md/bytes 534)
+    (:md/sha256 "25e2a33bd51c2fccbd93ba57dd1b874e12e70c9bb803ade2f7f95752f3210067"))
+
+  (instance :gov/DocumentationArtifact :md/doc-13
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0131-general-public-services-nec-tv3yzxhv/README.md")
+    (:md/role :readme)
+    (:md/bytes 537)
+    (:md/sha256 "746588c157c437a784325023b78cefb53923b70aef27a5ffa5ff3819cf6a2e15"))
+
+  (instance :gov/DocumentationArtifact :md/doc-14
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0141-public-debt-transactions-mrtk9z47/README.md")
+    (:md/role :readme)
+    (:md/bytes 528)
+    (:md/sha256 "7b9db19e018b44a3c5b41221d4ede26f6e61fc84ba4c6a92fd7618aa17d47673"))
+
+  (instance :gov/DocumentationArtifact :md/doc-15
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0151-transfers-general-character-arxdb8en/README.md")
+    (:md/role :readme)
+    (:md/bytes 578)
+    (:md/sha256 "da3b450009aac8487ead7f33bcd95db7e96c5d1307da8dfa5c1483894065550a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-16
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0210-military-defense-xg4uatgz/README.md")
+    (:md/role :readme)
+    (:md/bytes 516)
+    (:md/sha256 "b4dd79b391f237e2e31bb089c2c350442e35106aa89ae731ac4d2ac91ceefc45"))
+
+  (instance :gov/DocumentationArtifact :md/doc-17
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0220-civil-defense-aevbmpkh/README.md")
+    (:md/role :readme)
+    (:md/bytes 1158)
+    (:md/sha256 "14c48363786bebf447378326cfbbcee6e30af1456b2b047c9f85e6a0d1635880"))
+
+  (instance :gov/DocumentationArtifact :md/doc-18
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0230-foreign-military-aid-2jrh7d5a/README.md")
+    (:md/role :readme)
+    (:md/bytes 500)
+    (:md/sha256 "c227f312d94275c2551be18dc8ffd1fc0c55ef8a4577439960edaff290feff8a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-19
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0240-r-d-defense-79hj6a2f/README.md")
+    (:md/role :readme)
+    (:md/bytes 482)
+    (:md/sha256 "84998d8c7bbf25a17cc71ee211bb401a89d2a089f5cb803abc8b4780a48d708d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-20
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0250-defense-nec-rqfwg4xn/README.md")
+    (:md/role :readme)
+    (:md/bytes 485)
+    (:md/sha256 "60c6b9178540a617d97abe7b88521d534ee4a3164fa0e163a921ff28224b48e5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-21
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0310-police-services-h3pn2rnx/README.md")
+    (:md/role :readme)
+    (:md/bytes 493)
+    (:md/sha256 "8dcaeef0f687299ed69b5bb3cddaf17023481b2e4b1b863fca8bba7630a3c101"))
+
+  (instance :gov/DocumentationArtifact :md/doc-22
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0320-fire-protection-services-kas58gzb/README.md")
+    (:md/role :readme)
+    (:md/bytes 511)
+    (:md/sha256 "9e71400db3caec44fa5fb2c8daf8eda4975411c8d586761f0e33ff4f6d52fab7"))
+
+  (instance :gov/DocumentationArtifact :md/doc-23
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0330-law-courts-4n3rgec4/README.md")
+    (:md/role :readme)
+    (:md/bytes 483)
+    (:md/sha256 "d5de839937c966688c620965d8474be73a7ee539f54a43983cfeb2d8103673b1"))
+
+  (instance :gov/DocumentationArtifact :md/doc-24
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0340-prisons-5muk6vy2/README.md")
+    (:md/role :readme)
+    (:md/bytes 477)
+    (:md/sha256 "2b5a430d33eff2f2f536771e6978e14dddc43e05937e8cf926c37ea72971a901"))
+
+  (instance :gov/DocumentationArtifact :md/doc-25
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0350-r-d-public-order-safety-ruzg4r8t/README.md")
+    (:md/role :readme)
+    (:md/bytes 513)
+    (:md/sha256 "3127b7bd823c525ab072d64ceb506c586d06dbfe9fc92919b0e1579f4913615a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-26
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0360-public-order-safety-nec-f3m5awvv/README.md")
+    (:md/role :readme)
+    (:md/bytes 516)
+    (:md/sha256 "e53fab31562be51e352c5acf332f574c99379fbc972827854ea1e8f87a044ecc"))
+
+  (instance :gov/DocumentationArtifact :md/doc-27
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0411-general-economic-commercial-labou-6pbfr2g7/README.md")
+    (:md/role :readme)
+    (:md/bytes 549)
+    (:md/sha256 "bd9447c3807b020a9d44ace434abaa7c15f0f71d1987c8e4601680fbc3ac0f59"))
+
+  (instance :gov/DocumentationArtifact :md/doc-28
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0421-agriculture-8s8wm9jw/README.md")
+    (:md/role :readme)
+    (:md/bytes 482)
+    (:md/sha256 "8413cf9769dad499b06007880e891b166ea1a633ef8cfd188d459faf936307d5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-29
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0422-forestry-pxpd5xja/README.md")
+    (:md/role :readme)
+    (:md/bytes 476)
+    (:md/sha256 "e4135e0365e1b689c33b4ca027f4c5a6af47487b0062eb5045ff14de3a3a2e92"))
+
+  (instance :gov/DocumentationArtifact :md/doc-30
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0423-fishing-and-hunting-s54jmubm/README.md")
+    (:md/role :readme)
+    (:md/bytes 498)
+    (:md/sha256 "49529057fddd5b21e36fbcf002f428d5609b02ec808f6466addd2383938b223b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-31
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0431-coal-n-other-solid-mineral-fuels-6f972dyz/README.md")
+    (:md/role :readme)
+    (:md/bytes 528)
+    (:md/sha256 "212ddce96851364ff8d94238b5fe816b9be28afe002834c5a8df7d8abb91ce21"))
+
+  (instance :gov/DocumentationArtifact :md/doc-32
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0432-petroleum-and-natural-gas-nun7me5d/README.md")
+    (:md/role :readme)
+    (:md/bytes 510)
+    (:md/sha256 "7822eba68203997b9d92b2eb630d5ffeff07aa372ae5ce44eea7e4c13f1c8b31"))
+
+  (instance :gov/DocumentationArtifact :md/doc-33
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0433-nuclear-fuel-mtkjvhs7/README.md")
+    (:md/role :readme)
+    (:md/bytes 484)
+    (:md/sha256 "8ef07cfa463832eb11228ffabede737a07aeaf7c31e4dcf576892d92aafc2ed8"))
+
+  (instance :gov/DocumentationArtifact :md/doc-34
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0434-other-fuels-z97x5jgb/README.md")
+    (:md/role :readme)
+    (:md/bytes 482)
+    (:md/sha256 "29e38592895b66b9d7365559ba865ff2e4ea86df5a4c9f3adeeaa9d663a53aaa"))
+
+  (instance :gov/DocumentationArtifact :md/doc-35
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0435-electricity-6842pjbd/README.md")
+    (:md/role :readme)
+    (:md/bytes 482)
+    (:md/sha256 "5b8e7c2edf5978c782d762900afacf9ba1e2091c8b824594ccb1a7684cc62981"))
+
+  (instance :gov/DocumentationArtifact :md/doc-36
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0436-non-fuel-mining-n-mineral-resourc-fegh66gt/README.md")
+    (:md/role :readme)
+    (:md/bytes 534)
+    (:md/sha256 "9dff2bc911bd15a407193b26364cac4f542ab01a7c01d0c850b98496cfb3cd1f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-37
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0441-manufacturing-msj6fchc/README.md")
+    (:md/role :readme)
+    (:md/bytes 505)
+    (:md/sha256 "f2630e294cc7854e7a1715c00a81c8ae055e2d101ca98ec4e4aea76eea1ab315"))
+
+  (instance :gov/DocumentationArtifact :md/doc-38
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0442-construction-7ym53a6e/README.md")
+    (:md/role :readme)
+    (:md/bytes 484)
+    (:md/sha256 "135b3e8b61d4ab310af7633017482ba276e7f234a80fcce62a6f786c78f044e8"))
+
+  (instance :gov/DocumentationArtifact :md/doc-39
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0451-road-transport-e387qkxc/README.md")
+    (:md/role :readme)
+    (:md/bytes 488)
+    (:md/sha256 "6daf17b62395937afe8a585127a52d4671ec9937bddff1b5cff03589e88a8f2a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-40
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0452-water-transport-skqjmps4/README.md")
+    (:md/role :readme)
+    (:md/bytes 490)
+    (:md/sha256 "048883a6c4aaa4dea47de8ec8dfb414363b1cada6ee41d9b0975eaedaee50347"))
+
+  (instance :gov/DocumentationArtifact :md/doc-41
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0453-railway-transport-xrp97xwy/README.md")
+    (:md/role :readme)
+    (:md/bytes 494)
+    (:md/sha256 "e4289904b8bd17a3929c4e455dd08ccbcc2381faae101e767e15fbd525a8577e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-42
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0454-air-transport-3z5a5p8p/README.md")
+    (:md/role :readme)
+    (:md/bytes 486)
+    (:md/sha256 "3a0e1ee52fd302685fbbed4fceb4ea945674df2dcbe5145a4ece43e827a57798"))
+
+  (instance :gov/DocumentationArtifact :md/doc-43
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0455-pipeline-and-other-transport-ft56f6ga/README.md")
+    (:md/role :readme)
+    (:md/bytes 516)
+    (:md/sha256 "ec1aa09f52550bfb53bfb25d6abaac02131e3de5ce862d8ea195add287e9e968"))
+
+  (instance :gov/DocumentationArtifact :md/doc-44
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0460-communication-frm8c57p/README.md")
+    (:md/role :readme)
+    (:md/bytes 486)
+    (:md/sha256 "59d8782d37731dcb836054b4598b0ac14407f5d7aaefa9d4c0ac1a8d84dc4ca1"))
+
+  (instance :gov/DocumentationArtifact :md/doc-45
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0471-distributive-trades-storage-wareh-hfg8prgw/README.md")
+    (:md/role :readme)
+    (:md/bytes 543)
+    (:md/sha256 "307a1a148edee620e9d94ea354316b2c37d962cc86d8366e011916b4bb1c7f0b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-46
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0472-hotels-and-restaurants-yahkg2fj/README.md")
+    (:md/role :readme)
+    (:md/bytes 504)
+    (:md/sha256 "434bec6d30e10cb194b767221c51f4c6fe6440f433cecd8f8b9ab5889c77f372"))
+
+  (instance :gov/DocumentationArtifact :md/doc-47
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0473-tourism-4wguabk9/README.md")
+    (:md/role :readme)
+    (:md/bytes 474)
+    (:md/sha256 "283f545572689828a6b8598b9505e049e8cacf32d167c6600cfe63d59c72cfd4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-48
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0474-multipurpose-development-projects-ennpdwbg/README.md")
+    (:md/role :readme)
+    (:md/bytes 526)
+    (:md/sha256 "601fdecaf35d8620093c116fe62442facb3eb9c9c88d904d151c69e55d491d9d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-49
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0480-r-d-economic-affairs-qnxgkvbb/README.md")
+    (:md/role :readme)
+    (:md/bytes 500)
+    (:md/sha256 "31dd12e59e3e57d3df6e5b290951724199905731c57eb7d4e0815f28215a6924"))
+
+  (instance :gov/DocumentationArtifact :md/doc-50
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0490-economic-affairs-nec-vhja2t5m/README.md")
+    (:md/role :readme)
+    (:md/bytes 503)
+    (:md/sha256 "a446f94a2b9248039b2004e62357f5dbab05b45dd9edb2eabcdb603ddd6c43b1"))
+
+  (instance :gov/DocumentationArtifact :md/doc-51
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0510-waste-management-ctcw4sg3/README.md")
+    (:md/role :readme)
+    (:md/bytes 495)
+    (:md/sha256 "3591c25047e463e34c0134dd02cdc93641baa7cc4e2580f0649429806339c1d9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-52
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0520-wastewater-management-4butqzx9/README.md")
+    (:md/role :readme)
+    (:md/bytes 505)
+    (:md/sha256 "f84aa40590e2e664b4fff0d07f02c1ad2659c5b279de9290e709a8689f6619d2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-53
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0530-pollution-abatement-x549up56/README.md")
+    (:md/role :readme)
+    (:md/bytes 501)
+    (:md/sha256 "4d59ec27fc523b7d6b5a43baab5ab968fc91b406759ce1b071e622687864c057"))
+
+  (instance :gov/DocumentationArtifact :md/doc-54
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0540-protection-biodiversity-landscape-wxzztdyj/README.md")
+    (:md/role :readme)
+    (:md/bytes 536)
+    (:md/sha256 "409f0c4db79e9da08b13642ba98c66762f2e032c67b62df2ff90b19e6d215743"))
+
+  (instance :gov/DocumentationArtifact :md/doc-55
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0550-r-d-environmental-protection-p5unzqp2/README.md")
+    (:md/role :readme)
+    (:md/bytes 519)
+    (:md/sha256 "eb83dcfafb2eddb656f298c51d07f310636687e5b1d77918b971376440ca76f9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-56
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0560-environmental-protection-nec-tzdd9w8j/README.md")
+    (:md/role :readme)
+    (:md/bytes 522)
+    (:md/sha256 "829687b02de6bb4706fea9135a8441738939c7e57376ed813d6f8665f09fa98a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-57
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0610-housing-development-56ncgmfx/README.md")
+    (:md/role :readme)
+    (:md/bytes 501)
+    (:md/sha256 "10d10c468e9d0f6307b87e8fcd6de087ecd02fbce5149cf17cb22b96fe24da65"))
+
+  (instance :gov/DocumentationArtifact :md/doc-58
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0620-community-development-zdfj9gqn/README.md")
+    (:md/role :readme)
+    (:md/bytes 505)
+    (:md/sha256 "e6d2397bfe9f94da3eb8e0cf4e1c9dd0426f8645bdd89715a1ae7169ad46258c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-59
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0630-water-supply-npjnx57t/README.md")
+    (:md/role :readme)
+    (:md/bytes 487)
+    (:md/sha256 "9846eda04127c892320d28062bee5210396c6b6c8bf7fef50adeff1fae7eeff4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-60
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0640-street-lighting-mcpurwd8/README.md")
+    (:md/role :readme)
+    (:md/bytes 493)
+    (:md/sha256 "c7b6c0da79ee9254f8132b0e0908e224c7241fc1d01ba63223cc87cfb0134c94"))
+
+  (instance :gov/DocumentationArtifact :md/doc-61
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0650-r-d-housing-community-amenities-ebkbv5ep/README.md")
+    (:md/role :readme)
+    (:md/bytes 529)
+    (:md/sha256 "23ab8602e8b0b467bb9a4b2e3a179f898e335b0ecd78f63b3ed556a3abf19529"))
+
+  (instance :gov/DocumentationArtifact :md/doc-62
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0660-housing-community-amenities-nec-8utm6s9h/README.md")
+    (:md/role :readme)
+    (:md/bytes 532)
+    (:md/sha256 "b5feb637a6543885c8c684aacfae0333560097c5b8108a2392b3858cc0cc8932"))
+
+  (instance :gov/DocumentationArtifact :md/doc-63
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0711-pharmaceutical-products-mtgu3vcj/README.md")
+    (:md/role :readme)
+    (:md/bytes 507)
+    (:md/sha256 "8cefb7c7b7861256474567baafc51516562fca0738d43589cdd182c27b49fe77"))
+
+  (instance :gov/DocumentationArtifact :md/doc-64
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0712-other-medical-products-vke2z53z/README.md")
+    (:md/role :readme)
+    (:md/bytes 505)
+    (:md/sha256 "a709223b4e59c8651f008eec496891a603ae837df30ac985baee01565dc69358"))
+
+  (instance :gov/DocumentationArtifact :md/doc-65
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0713-therapeutic-appliances-equipment-jm2wr7ss/README.md")
+    (:md/role :readme)
+    (:md/bytes 529)
+    (:md/sha256 "4d84d8f460f0cca789f141d9a8a57e42200aa696f248548e0116cdff077b16f4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-66
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0721-general-medical-services-xcesqpvk/README.md")
+    (:md/role :readme)
+    (:md/bytes 509)
+    (:md/sha256 "0e9b274f18aab4a28f43ab2a993dbc38fc056c7e25ed18cce40fdc322af6eb0a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-67
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0722-specialized-medical-services-6unfrr6p/README.md")
+    (:md/role :readme)
+    (:md/bytes 517)
+    (:md/sha256 "4ecde92e18f536f1bd1ca7ee6717502002687c0f2ecdf8c05c8b4078d17b5710"))
+
+  (instance :gov/DocumentationArtifact :md/doc-68
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0723-dental-services-9nwf5344/README.md")
+    (:md/role :readme)
+    (:md/bytes 491)
+    (:md/sha256 "a292335a3ac1d4cc79080b951938e9792f88271f2af565fb208f66973649fb02"))
+
+  (instance :gov/DocumentationArtifact :md/doc-69
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0724-paramedical-services-jy2au27y/README.md")
+    (:md/role :readme)
+    (:md/bytes 501)
+    (:md/sha256 "ca6e5198aad88a83e2759e9df74520283da36a1a639744413634a8a10cfe0a26"))
+
+  (instance :gov/DocumentationArtifact :md/doc-70
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0731-hospital-services-xcbpyu7s/README.md")
+    (:md/role :readme)
+    (:md/bytes 520)
+    (:md/sha256 "74c2600b1ede5c31deccd5c9244e762a06398241afae0e3fe0b28635e40ad516"))
+
+  (instance :gov/DocumentationArtifact :md/doc-71
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0732-specialized-hospital-services-b3hha5fm/README.md")
+    (:md/role :readme)
+    (:md/bytes 519)
+    (:md/sha256 "16425f125fc6ef7f84e9bed6630ec29fc5cac1d54ed43693541e1baa50b81fb0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-72
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0733-medical-maternity-center-services-svr6bjg9/README.md")
+    (:md/role :readme)
+    (:md/bytes 531)
+    (:md/sha256 "195a230b8b146282f7a28ce4afd785728b23c41d779e07b006a5a435e87b8319"))
+
+  (instance :gov/DocumentationArtifact :md/doc-73
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0740-public-health-services-eyghgbr7/README.md")
+    (:md/role :readme)
+    (:md/bytes 505)
+    (:md/sha256 "aed7b83a240804e89ebfda5dcf45e0af18ed0449c10d2eea4c99e308d07756bc"))
+
+  (instance :gov/DocumentationArtifact :md/doc-74
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0750-r-d-health-bwv847zg/README.md")
+    (:md/role :readme)
+    (:md/bytes 481)
+    (:md/sha256 "704023eaff1ed22f8786b59d410c5d2ea4adf159c36a36397d1fc2c620830fe4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-75
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0760-health-nec-erpmpaqk/README.md")
+    (:md/role :readme)
+    (:md/bytes 484)
+    (:md/sha256 "4d183ccfdfcceb220c4433da563f723f8cd8f57e107e9ec669eaf952cb59c662"))
+
+  (instance :gov/DocumentationArtifact :md/doc-76
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0810-recreational-sporting-services-tmx7p8mh/README.md")
+    (:md/role :readme)
+    (:md/bytes 527)
+    (:md/sha256 "b7e9b79a32c543086807f41d0828575c31135679413b9973b2b4f535330dd19b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-77
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0820-cultural-services-bxbgf49g/README.md")
+    (:md/role :readme)
+    (:md/bytes 497)
+    (:md/sha256 "4771cfcdf507a22d22f997716cda2d17c7df3df5db62ed515783863e595fea0f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-78
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0830-broadcasting-publishing-services-fnjubghm/README.md")
+    (:md/role :readme)
+    (:md/bytes 531)
+    (:md/sha256 "6b4b4bf102080eab80c58ac62e03f2d25afbcc6a848af097e91f341050d930ac"))
+
+  (instance :gov/DocumentationArtifact :md/doc-79
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0840-religious-community-services-6cunxtax/README.md")
+    (:md/role :readme)
+    (:md/bytes 529)
+    (:md/sha256 "457ca4ddf61cc587dd0645e5eb110e138240f82ef6d6e32d719352bb2d3bb076"))
+
+  (instance :gov/DocumentationArtifact :md/doc-80
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0850-r-d-recreation-culture-religion-s7znjejv/README.md")
+    (:md/role :readme)
+    (:md/bytes 530)
+    (:md/sha256 "ee91bfcf45665395e747c077db1b814f43d40b3d4085d87f54fc5b65242a9419"))
+
+  (instance :gov/DocumentationArtifact :md/doc-81
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0860-recreation-culture-religion-nec-378sq693/README.md")
+    (:md/role :readme)
+    (:md/bytes 533)
+    (:md/sha256 "0224a2853f86d184a59fef036333c2a3967e50897c4ec033bf42c4fdbee341bd"))
+
+  (instance :gov/DocumentationArtifact :md/doc-82
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0911-pre-primary-primary-education-ca44cdek/README.md")
+    (:md/role :readme)
+    (:md/bytes 523)
+    (:md/sha256 "8906f41d610b227739462a8e3d48356971a5fe2c0d558539444fda82eda84d35"))
+
+  (instance :gov/DocumentationArtifact :md/doc-83
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0921-lower-secondary-education-k32dpdwp/README.md")
+    (:md/role :readme)
+    (:md/bytes 511)
+    (:md/sha256 "38b8d01ae7a6d19486233073d7eb5e5a820ebfd198a7a104570236412337eaf0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-84
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0922-upper-secondary-education-2yjbt4pj/README.md")
+    (:md/role :readme)
+    (:md/bytes 511)
+    (:md/sha256 "2d84823784447c6ba8949d515bbfd48c0360e2ee084cff68fd01cab424b0d62e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-85
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0930-post-secondary-non-tertiary-edu-e8a28375/README.md")
+    (:md/role :readme)
+    (:md/bytes 535)
+    (:md/sha256 "0e85af37b790cde88aea201d52f43847208913ce4f0a9fe2bd5496b9fac2f6e9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-86
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0941-first-stage-tertiary-education-heu2znrb/README.md")
+    (:md/role :readme)
+    (:md/bytes 524)
+    (:md/sha256 "b3629df9d87196abf6a162e67a7dedb55172d3de42f7fab4bc5e4df7743f4c54"))
+
+  (instance :gov/DocumentationArtifact :md/doc-87
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0942-second-stage-tertiary-education-p36uutm4/README.md")
+    (:md/role :readme)
+    (:md/bytes 526)
+    (:md/sha256 "ca86ce76b2f4d022d2f494f263cc1aea6ae75b127705781fbc64e3108b45f17c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-88
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0950-education-not-definable-level-7ysbf4ce/README.md")
+    (:md/role :readme)
+    (:md/bytes 522)
+    (:md/sha256 "4553897b4bb758fc508a46bba2d61cb54a39c30a6344e066d96b0d8294eeeedd"))
+
+  (instance :gov/DocumentationArtifact :md/doc-89
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0960-subsidiary-services-education-c4g5qara/README.md")
+    (:md/role :readme)
+    (:md/bytes 522)
+    (:md/sha256 "f53f8a8a70a9e2ebd4c54275de007a4f6377ab0ddb9f1ff7f827ac3b34c440c2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-90
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0970-r-d-education-k5najrbe/README.md")
+    (:md/role :readme)
+    (:md/bytes 487)
+    (:md/sha256 "351ee4423f5ddd5270bffdfe3a24b4fbbac495f2f4feb9ea4a57f94886febb9b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-91
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-0980-education-nec-qzxr6vh4/README.md")
+    (:md/role :readme)
+    (:md/bytes 490)
+    (:md/sha256 "d019cf771666423043510a33ca88a0659d1a9c028787bde0544ad5c481546225"))
+
+  (instance :gov/DocumentationArtifact :md/doc-92
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-1011-sickness-zmpmzkkz/README.md")
+    (:md/role :readme)
+    (:md/bytes 479)
+    (:md/sha256 "1e1a0e3d230c7b833ee58cf46b6dd105c42b67bc0450450c64526d015f0c0a2a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-93
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-1012-disability-fp2ju2cp/README.md")
+    (:md/role :readme)
+    (:md/bytes 483)
+    (:md/sha256 "fd6bea606c6319371f62be864d193d0692cee9f8f282774d57954a1e6cd3f701"))
+
+  (instance :gov/DocumentationArtifact :md/doc-94
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-1020-senior-support-f7e9s9c2/README.md")
+    (:md/role :readme)
+    (:md/bytes 477)
+    (:md/sha256 "17fd6843545079ff26e45bb6b6cb3d24da063b224b9ffba66e5c7e0a02918739"))
+
+  (instance :gov/DocumentationArtifact :md/doc-95
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-1030-survivors-ny9858qq/README.md")
+    (:md/role :readme)
+    (:md/bytes 481)
+    (:md/sha256 "49eed9309bb163f55315f09d9971dc35903980f84be137562032478e03689162"))
+
+  (instance :gov/DocumentationArtifact :md/doc-96
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-1040-family-and-children-y4xjwscv/README.md")
+    (:md/role :readme)
+    (:md/bytes 501)
+    (:md/sha256 "85b3c51d7bc7ecb692bcbd2243bb45041b84bdf98fbc89cdb10c9e018ba6f30a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-97
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-1050-unemployment-aqp4mznu/README.md")
+    (:md/role :readme)
+    (:md/bytes 487)
+    (:md/sha256 "63c54ca919a93542bcf83eef288ec572ff8ce848b59287589278b57a23bf1cb4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-98
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-1060-housing-chuyndyq/README.md")
+    (:md/role :readme)
+    (:md/bytes 477)
+    (:md/sha256 "30b353067cfa4bf9bd65301effb20dcb26fdea4ec36bdff9d5ef6cf1ad446ffd"))
+
+  (instance :gov/DocumentationArtifact :md/doc-99
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-1070-social-exclusion-nec-ndeg2nx3/README.md")
+    (:md/role :readme)
+    (:md/bytes 506)
+    (:md/sha256 "211e4c4d7c25e912ba9f1ce7b4a2ed4b62a0b28f77d44e6dc06d5226fdd9eab3"))
+
+  (instance :gov/DocumentationArtifact :md/doc-100
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-1080-r-d-social-protection-ekbbc4ch/README.md")
+    (:md/role :readme)
+    (:md/bytes 505)
+    (:md/sha256 "29024e7e8dc7e2a2b0ce09790377a4d3d1a3dda87c0099dcd990a5b7f2d1a0af"))
+
+  (instance :gov/DocumentationArtifact :md/doc-101
+    (:md/path "appview/etzhayyim-performer-sys-etzhayyim-actors-pba7d22f-svc-cofog-1090-social-protection-nec-fn67298a/README.md")
+    (:md/role :readme)
+    (:md/bytes 508)
+    (:md/sha256 "6545bc3976abf954aa960c0acabe2c3a0afc43507336fdd3c4e9d2d4397adc08"))
+
+  (instance :gov/DocumentationArtifact :md/doc-102
+    (:md/path "docs/adr/0001-cofog-repo-boundary.md")
+    (:md/role :adr)
+    (:md/bytes 4706)
+    (:md/sha256 "e1061243bc3d864d78c735eb4aaec59762a8b59714cfa2fb0f8fb86087dcc904"))
+
+  (instance :gov/DocumentationArtifact :md/doc-103
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 6545)
+    (:md/sha256 "ab2900dd8da337992ecd4840c978f0c62944a72ecba76d17bddfc61af99025b7"))
+
+)

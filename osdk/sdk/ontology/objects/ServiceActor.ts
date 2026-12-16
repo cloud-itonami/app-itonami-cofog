@@ -1,8 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GovernanceComponent } from './GovernanceComponent.js';
-import type { EtzhayyimLegacyService } from './EtzhayyimLegacyService.js';
+import type { CofogClassification } from './CofogClassification.js';
+import type { ResilienceCheckpoint } from './ResilienceCheckpoint.js';
+import type { ComponentManifest } from './ComponentManifest.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +21,44 @@ import type {
 
 export namespace ServiceActor {
   export type PropertyKeys =
+    | 'actorName'
+    | 'canonicalTargetId'
     | 'cofogCode'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'implementationStatus'
-    | 'isOperational'
-    | 'lastCataloguedAt'
-    | 'originType'
-    | 'slug'
+    | 'isImplemented'
+    | 'lastUpdated'
+    | 'migrationStatus'
+    | 'ontologyVerificationState'
+    | 'originSystem'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governanceComponent: $SingleLinkAccessor<GovernanceComponent>;
-    readonly legacySource: $SingleLinkAccessor<EtzhayyimLegacyService>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly classifiedActors: CofogClassification.ObjectSet;
+    readonly manifestEntries: ComponentManifest.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly resilienceCheckpoints: ResilienceCheckpoint.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActorName'
+     */
+    readonly actorName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +98,39 @@ export namespace ServiceActor {
     /**
      *   property status: active
      *
-     *   display name: 'ImplementationStatus'
+     *   display name: 'IsImplemented'
      */
-    readonly implementationStatus: $PropType['string'] | undefined;
+    readonly isImplemented: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'LastUpdated'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastCataloguedAt'
+     *   display name: 'MigrationStatus'
      */
-    readonly lastCataloguedAt: $PropType['timestamp'] | undefined;
+    readonly migrationStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OriginType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly originType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Slug'
+     *   display name: 'OriginSystem'
      */
-    readonly slug: $PropType['string'] | undefined;
+    readonly originSystem: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +173,7 @@ export interface ServiceActor extends $ObjectTypeDefinition {
     strictProps: ServiceActor.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ServiceActor';
-    description: 'A public-service actor entry in the COFOG catalogue, representing either a legacy etzhayyim service or its TS-native migration target.';
+    description: 'A single public-service actor entry in the COFOG catalogue, either a legacy etzhayyim service or its TS-native migration target.';
     displayName: 'Service Actor';
     icon: {
       type: 'blueprint';
@@ -155,19 +182,34 @@ export interface ServiceActor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governanceComponent: $ObjectMetadata.Link<GovernanceComponent, false>;
-      legacySource: $ObjectMetadata.Link<EtzhayyimLegacyService, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      classifiedActors: $ObjectMetadata.Link<CofogClassification, true>;
+      manifestEntries: $ObjectMetadata.Link<ComponentManifest, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      resilienceCheckpoints: $ObjectMetadata.Link<ResilienceCheckpoint, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActorName'
+       */
+      actorName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +249,39 @@ export interface ServiceActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ImplementationStatus'
+       *   display name: 'IsImplemented'
        */
-      implementationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      isImplemented: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'LastUpdated'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastCataloguedAt'
+       *   display name: 'MigrationStatus'
        */
-      lastCataloguedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      migrationStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OriginType'
+       *   display name: 'OntologyVerificationState'
        */
-      originType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Slug'
+       *   display name: 'OriginSystem'
        */
-      slug: $PropertyDef<'string', 'nullable', 'single'>;
+      originSystem: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
