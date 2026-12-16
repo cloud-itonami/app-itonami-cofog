@@ -8,29 +8,23 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace acceptArchitectureDecision {
+export namespace promoteMigrationStatus {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    acceptedAt: {
-      displayName: 'AcceptedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    adrNumber: {
-      displayName: 'AdrNumber';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    adrPath: {
-      displayName: 'AdrPath';
+    actorName: {
+      displayName: 'ActorName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    adrTitle: {
-      displayName: 'AdrTitle';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    cofogCode: {
+      displayName: 'CofogCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -65,11 +59,41 @@ export namespace acceptArchitectureDecision {
       nullable: false;
       type: 'string';
     };
-    isAccepted: {
-      displayName: 'IsAccepted';
+    isImplemented: {
+      displayName: 'IsImplemented';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    lastUpdated: {
+      displayName: 'LastUpdated';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    migrationStatus: {
+      displayName: 'MigrationStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    originSystem: {
+      displayName: 'OriginSystem';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,16 +110,14 @@ export namespace acceptArchitectureDecision {
   };
 
   /**
-   * Mark an ADR as accepted, recording the acceptance timestamp and updating the governance component's decision log.
+   * Advance the migration status of a service actor from pending to in-progress or migrated.
    */
   export interface Params {
-    readonly acceptedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly actorName: ActionParam.PrimitiveType<'string'>;
 
-    readonly adrNumber: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly adrPath: ActionParam.PrimitiveType<'string'>;
-
-    readonly adrTitle: ActionParam.PrimitiveType<'string'>;
+    readonly cofogCode: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,7 +129,17 @@ export namespace acceptArchitectureDecision {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAccepted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isImplemented?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly migrationStatus?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly originSystem: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +149,72 @@ export namespace acceptArchitectureDecision {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark an ADR as accepted, recording the acceptance timestamp and updating the governance component's decision log.
+     * Advance the migration status of a service actor from pending to in-progress or migrated.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: acceptArchitectureDecision.Params,
+      args: promoteMigrationStatus.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<acceptArchitectureDecision.Params>,
+      args: ReadonlyArray<promoteMigrationStatus.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Mark an ADR as accepted, recording the acceptance timestamp and updating the governance component's decision log.
+ * Advance the migration status of a service actor from pending to in-progress or migrated.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [acceptedAt]
- * @param {ActionParam.PrimitiveType<"integer">} adrNumber
- * @param {ActionParam.PrimitiveType<"string">} adrPath
- * @param {ActionParam.PrimitiveType<"string">} adrTitle
+ * @param {ActionParam.PrimitiveType<"string">} actorName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} cofogCode
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAccepted]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isImplemented]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
+ * @param {ActionParam.PrimitiveType<"string">} [migrationStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} originSystem
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface acceptArchitectureDecision extends ActionDefinition<acceptArchitectureDecision.Signatures> {
+export interface promoteMigrationStatus extends ActionDefinition<promoteMigrationStatus.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'acceptArchitectureDecision';
-    description: "Mark an ADR as accepted, recording the acceptance timestamp and updating the governance component's decision log.";
-    displayName: 'Accept Architecture Decision';
+    apiName: 'promoteMigrationStatus';
+    description: 'Advance the migration status of a service actor from pending to in-progress or migrated.';
+    displayName: 'Promote Migration Status';
     modifiedEntities: {
-      ArchitectureDecisionRecord: {
+      ServiceActor: {
         created: true;
         modified: false;
       };
     };
-    parameters: acceptArchitectureDecision.ParamsDefinition;
-    rid: 'ri.action.accept-architecture-decision';
+    parameters: promoteMigrationStatus.ParamsDefinition;
+    rid: 'ri.action.promote-migration-status';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'accept-architecture-decision';
+    unsanitizedApiName: 'promote-migration-status';
 
-    signatures: acceptArchitectureDecision.Signatures;
+    signatures: promoteMigrationStatus.Signatures;
   };
-  apiName: 'acceptArchitectureDecision';
+  apiName: 'promoteMigrationStatus';
   type: 'action';
-  unsanitizedApiName: 'accept-architecture-decision';
+  unsanitizedApiName: 'promote-migration-status';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const acceptArchitectureDecision: acceptArchitectureDecision = {
-  apiName: 'acceptArchitectureDecision',
+export const promoteMigrationStatus: promoteMigrationStatus = {
+  apiName: 'promoteMigrationStatus',
   type: 'action',
-  unsanitizedApiName: 'accept-architecture-decision',
+  unsanitizedApiName: 'promote-migration-status',
   osdkMetadata: $osdkMetadata,
 };

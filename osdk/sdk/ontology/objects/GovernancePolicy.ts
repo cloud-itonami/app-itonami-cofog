@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GovernanceComponent } from './GovernanceComponent.js';
+import type { ComponentManifest } from './ComponentManifest.js';
+import type { AuthorityRegistry } from './AuthorityRegistry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +16,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AuthorityPolicy {
+export namespace GovernancePolicy {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'effectiveFrom'
     | 'egressPermitted'
-    | 'enforcedAt'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'policyEdnPath'
+    | 'ontologyVerificationState'
+    | 'policyName'
     | 'policyType'
-    | 'providerCount'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governanceComponent: $SingleLinkAccessor<GovernanceComponent>;
+    readonly governedComponent: $SingleLinkAccessor<ComponentManifest>;
+    readonly registeredAuthorities: AuthorityRegistry.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +53,15 @@ export namespace AuthorityPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'EffectiveFrom'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly effectiveFrom: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EnforcedAt'
+     *   display name: 'EgressPermitted'
      */
-    readonly enforcedAt: $PropType['timestamp'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,15 +83,15 @@ export namespace AuthorityPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyEdnPath'
+     *   display name: 'PolicyName'
      */
-    readonly policyEdnPath: $PropType['string'] | undefined;
+    readonly policyName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +101,9 @@ export namespace AuthorityPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'ProviderCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly providerCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +119,35 @@ export namespace AuthorityPolicy {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AuthorityPolicy, AuthorityPolicy.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<GovernancePolicy, GovernancePolicy.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AuthorityPolicy.Props = keyof AuthorityPolicy.Props,
-  > = $Osdk.Instance<AuthorityPolicy, OPTIONS, K>;
+    K extends keyof GovernancePolicy.Props = keyof GovernancePolicy.Props,
+  > = $Osdk.Instance<GovernancePolicy, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AuthorityPolicy.Props = keyof AuthorityPolicy.Props,
+    K extends keyof GovernancePolicy.Props = keyof GovernancePolicy.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AuthorityPolicy extends $ObjectTypeDefinition {
+export interface GovernancePolicy extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AuthorityPolicy';
+  apiName: 'GovernancePolicy';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AuthorityPolicy.ObjectSet;
-    props: AuthorityPolicy.Props;
-    linksType: AuthorityPolicy.Links;
-    strictProps: AuthorityPolicy.StrictProps;
+    objectSet: GovernancePolicy.ObjectSet;
+    props: GovernancePolicy.Props;
+    linksType: GovernancePolicy.Links;
+    strictProps: GovernancePolicy.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'AuthorityPolicy';
-    description: 'A governance policy document (policy.edn, authority-policy.edn, storage-policy.edn) that governs access and operation within a COFOG component.';
-    displayName: 'Authority Policy';
+    apiName: 'GovernancePolicy';
+    description: 'A policy document (EDN or ADR) that governs the admission, execution, and egress posture of service actors within a component.';
+    displayName: 'Governance Policy';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +155,25 @@ export interface AuthorityPolicy extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governanceComponent: $ObjectMetadata.Link<GovernanceComponent, false>;
+      governedComponent: $ObjectMetadata.Link<ComponentManifest, false>;
+      registeredAuthorities: $ObjectMetadata.Link<AuthorityRegistry, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +183,15 @@ export interface AuthorityPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'EffectiveFrom'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      effectiveFrom: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EnforcedAt'
+       *   display name: 'EgressPermitted'
        */
-      enforcedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,15 +213,15 @@ export interface AuthorityPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyEdnPath'
+       *   display name: 'PolicyName'
        */
-      policyEdnPath: $PropertyDef<'string', 'nullable', 'single'>;
+      policyName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +231,9 @@ export interface AuthorityPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProviderCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      providerCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,7 +247,7 @@ export interface AuthorityPolicy extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.AuthorityPolicy';
+    rid: 'ri.GovernancePolicy';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -239,13 +255,13 @@ export interface AuthorityPolicy extends $ObjectTypeDefinition {
   };
 }
 
-export const AuthorityPolicy = {
+export const GovernancePolicy = {
   type: 'object',
-  apiName: 'AuthorityPolicy',
+  apiName: 'GovernancePolicy',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AuthorityPolicy',
+    rid: 'ri.GovernancePolicy',
   },
-} satisfies AuthorityPolicy & { internalDoNotUseMetadata: { rid: string } } as AuthorityPolicy;
+} satisfies GovernancePolicy & { internalDoNotUseMetadata: { rid: string } } as GovernancePolicy;

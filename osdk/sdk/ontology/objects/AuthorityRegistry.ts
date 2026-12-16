@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ServiceActor } from './ServiceActor.js';
-import type { AuthorityPolicy } from './AuthorityPolicy.js';
-import type { KotodamaManifest } from './KotodamaManifest.js';
-import type { ArchitectureDecisionRecord } from './ArchitectureDecisionRecord.js';
+import type { GovernancePolicy } from './GovernancePolicy.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,42 +15,41 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GovernanceComponent {
+export namespace AuthorityRegistry {
   export type PropertyKeys =
-    | 'componentCode'
-    | 'componentName'
+    | 'authorityId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasAuthorityRegistry'
-    | 'hasKotodamaManifest'
-    | 'hasPolicyEdn'
+    | 'isActive'
+    | 'ontologyVerificationState'
     | 'registeredAt'
+    | 'repositoryAnchorId'
+    | 'trustLevel'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verificationScope';
 
   export interface Links {
-    readonly decisionRecords: ArchitectureDecisionRecord.ObjectSet;
-    readonly manifests: KotodamaManifest.ObjectSet;
-    readonly policies: AuthorityPolicy.ObjectSet;
-    readonly serviceActors: ServiceActor.ObjectSet;
+    readonly governingPolicy: $SingleLinkAccessor<GovernancePolicy>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComponentCode'
+     *   display name: 'AuthorityId'
      */
-    readonly componentCode: $PropType['string'] | undefined;
+    readonly authorityId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ComponentName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly componentName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,27 +83,33 @@ export namespace GovernanceComponent {
     /**
      *   property status: active
      *
-     *   display name: 'HasAuthorityRegistry'
+     *   display name: 'IsActive'
      */
-    readonly hasAuthorityRegistry: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HasKotodamaManifest'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hasKotodamaManifest: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'HasPolicyEdn'
-     */
-    readonly hasPolicyEdn: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RegisteredAt'
      */
     readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TrustLevel'
+     */
+    readonly trustLevel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -120,38 +122,44 @@ export namespace GovernanceComponent {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerificationScope'
+     */
+    readonly verificationScope: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GovernanceComponent, GovernanceComponent.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<AuthorityRegistry, AuthorityRegistry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernanceComponent.Props = keyof GovernanceComponent.Props,
-  > = $Osdk.Instance<GovernanceComponent, OPTIONS, K>;
+    K extends keyof AuthorityRegistry.Props = keyof AuthorityRegistry.Props,
+  > = $Osdk.Instance<AuthorityRegistry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernanceComponent.Props = keyof GovernanceComponent.Props,
+    K extends keyof AuthorityRegistry.Props = keyof AuthorityRegistry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GovernanceComponent extends $ObjectTypeDefinition {
+export interface AuthorityRegistry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GovernanceComponent';
+  apiName: 'AuthorityRegistry';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GovernanceComponent.ObjectSet;
-    props: GovernanceComponent.Props;
-    linksType: GovernanceComponent.Links;
-    strictProps: GovernanceComponent.StrictProps;
+    objectSet: AuthorityRegistry.ObjectSet;
+    props: AuthorityRegistry.Props;
+    linksType: AuthorityRegistry.Links;
+    strictProps: AuthorityRegistry.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'GovernanceComponent';
-    description: 'A governance component within the COFOG catalogue tree, such as the executive, civil, military, or foreign component directories.';
-    displayName: 'Governance Component';
+    apiName: 'AuthorityRegistry';
+    description: 'A registry entry mapping a governance authority to its verification scope and trust level within a component.';
+    displayName: 'Authority Registry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -159,16 +167,13 @@ export interface GovernanceComponent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      decisionRecords: $ObjectMetadata.Link<ArchitectureDecisionRecord, true>;
-      manifests: $ObjectMetadata.Link<KotodamaManifest, true>;
-      policies: $ObjectMetadata.Link<AuthorityPolicy, true>;
-      serviceActors: $ObjectMetadata.Link<ServiceActor, true>;
+      governingPolicy: $ObjectMetadata.Link<GovernancePolicy, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -177,15 +182,15 @@ export interface GovernanceComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ComponentCode'
+       *   display name: 'AuthorityId'
        */
-      componentCode: $PropertyDef<'string', 'nullable', 'single'>;
+      authorityId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ComponentName'
+       *   display name: 'CanonicalTargetId'
        */
-      componentName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,27 +224,33 @@ export interface GovernanceComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasAuthorityRegistry'
+       *   display name: 'IsActive'
        */
-      hasAuthorityRegistry: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HasKotodamaManifest'
+       *   display name: 'OntologyVerificationState'
        */
-      hasKotodamaManifest: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'HasPolicyEdn'
-       */
-      hasPolicyEdn: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RegisteredAt'
        */
       registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TrustLevel'
+       */
+      trustLevel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -252,8 +263,14 @@ export interface GovernanceComponent extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerificationScope'
+       */
+      verificationScope: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.GovernanceComponent';
+    rid: 'ri.AuthorityRegistry';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -261,13 +278,13 @@ export interface GovernanceComponent extends $ObjectTypeDefinition {
   };
 }
 
-export const GovernanceComponent = {
+export const AuthorityRegistry = {
   type: 'object',
-  apiName: 'GovernanceComponent',
+  apiName: 'AuthorityRegistry',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GovernanceComponent',
+    rid: 'ri.AuthorityRegistry',
   },
-} satisfies GovernanceComponent & { internalDoNotUseMetadata: { rid: string } } as GovernanceComponent;
+} satisfies AuthorityRegistry & { internalDoNotUseMetadata: { rid: string } } as AuthorityRegistry;

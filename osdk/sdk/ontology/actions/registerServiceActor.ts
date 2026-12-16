@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerServiceActor {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    actorName: {
+      displayName: 'ActorName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     cofogCode: {
       displayName: 'CofogCode';
       multiplicity: false;
@@ -47,34 +59,40 @@ export namespace registerServiceActor {
       nullable: false;
       type: 'string';
     };
-    implementationStatus: {
-      displayName: 'ImplementationStatus';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    isOperational: {
-      displayName: 'IsOperational';
+    isImplemented: {
+      displayName: 'IsImplemented';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    lastCataloguedAt: {
-      displayName: 'LastCataloguedAt';
+    lastUpdated: {
+      displayName: 'LastUpdated';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    originType: {
-      displayName: 'OriginType';
+    migrationStatus: {
+      displayName: 'MigrationStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    originSystem: {
+      displayName: 'OriginSystem';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    slug: {
-      displayName: 'Slug';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,9 +110,13 @@ export namespace registerServiceActor {
   };
 
   /**
-   * Register a new COFOG-coded service actor entry in the catalogue, linking it to its governance component and COFOG classification code.
+   * Create a new service actor entry in the COFOG catalogue with a specified COFOG code and origin system.
    */
   export interface Params {
+    readonly actorName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly cofogCode: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -107,15 +129,17 @@ export namespace registerServiceActor {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly implementationStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly isImplemented?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly isOperational?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly lastCataloguedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly migrationStatus?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly originType: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly slug: ActionParam.PrimitiveType<'string'>;
+    readonly originSystem: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace registerServiceActor {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new COFOG-coded service actor entry in the catalogue, linking it to its governance component and COFOG classification code.
+     * Create a new service actor entry in the COFOG catalogue with a specified COFOG code and origin system.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerServiceActor.Params,
@@ -140,30 +164,33 @@ export namespace registerServiceActor {
 }
 
 /**
- * Register a new COFOG-coded service actor entry in the catalogue, linking it to its governance component and COFOG classification code.
+ * Create a new service actor entry in the COFOG catalogue with a specified COFOG code and origin system.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} actorName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} cofogCode
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [implementationStatus]
- * @param {ActionParam.PrimitiveType<"boolean">} [isOperational]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastCataloguedAt]
- * @param {ActionParam.PrimitiveType<"string">} originType
- * @param {ActionParam.PrimitiveType<"string">} slug
+ * @param {ActionParam.PrimitiveType<"boolean">} [isImplemented]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
+ * @param {ActionParam.PrimitiveType<"string">} [migrationStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} originSystem
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerServiceActor extends ActionDefinition<registerServiceActor.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerServiceActor';
-    description: 'Register a new COFOG-coded service actor entry in the catalogue, linking it to its governance component and COFOG classification code.';
+    description: 'Create a new service actor entry in the COFOG catalogue with a specified COFOG code and origin system.';
     displayName: 'Register Service Actor';
     modifiedEntities: {
       ServiceActor: {

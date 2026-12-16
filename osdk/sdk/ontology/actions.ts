@@ -1,5 +1,5 @@
-export { acceptArchitectureDecision } from './actions/acceptArchitectureDecision.js';
-export { activateAuthorityPolicy } from './actions/activateAuthorityPolicy.js';
-export { freezeLegacyService } from './actions/freezeLegacyService.js';
+export { activateAuthorityRegistry } from './actions/activateAuthorityRegistry.js';
+export { evaluateResilienceCheckpoint } from './actions/evaluateResilienceCheckpoint.js';
+export { promoteMigrationStatus } from './actions/promoteMigrationStatus.js';
 export { registerServiceActor } from './actions/registerServiceActor.js';
-export { validateKotodamaManifest } from './actions/validateKotodamaManifest.js';
+export { validateGovernancePolicy } from './actions/validateGovernancePolicy.js';

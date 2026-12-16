@@ -1,50 +1,32 @@
 {
   "actionTypes": {
-    "accept-architecture-decision": {
-      "apiName": "accept-architecture-decision",
-      "description": "Mark an ADR as accepted, recording the acceptance timestamp and updating the governance component's decision log.",
-      "displayName": "Accept Architecture Decision",
+    "activate-authority-registry": {
+      "apiName": "activate-authority-registry",
+      "description": "Set an authority registry entry to active status, enabling its verification scope for governed components.",
+      "displayName": "Activate Authority Registry",
       "operations": [
         {
-          "objectTypeApiName": "ArchitectureDecisionRecord",
+          "objectTypeApiName": "AuthorityRegistry",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "acceptedAt": {
+        "authorityId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AcceptedAt",
+          "displayName": "AuthorityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
-          "typeClasses": []
-        },
-        "adrNumber": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "AdrNumber",
-          "required": true,
-          "typeClasses": []
-        },
-        "adrPath": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AdrPath",
-          "required": true,
-          "typeClasses": []
-        },
-        "adrTitle": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AdrTitle",
-          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -63,146 +45,6 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isAccepted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsAccepted",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.accept-architecture-decision",
-      "status": "ACTIVE"
-    },
-    "activate-authority-policy": {
-      "apiName": "activate-authority-policy",
-      "description": "Activate a governance policy for a component, validating provider registrations and updating the enforcement timestamp.",
-      "displayName": "Activate Authority Policy",
-      "operations": [
-        {
-          "objectTypeApiName": "AuthorityPolicy",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "enforcedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EnforcedAt",
-          "required": false,
           "typeClasses": []
         },
         "entityId": {
@@ -282,33 +124,245 @@
           },
           "description": "",
           "displayName": "IsActive",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "policyEdnPath": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PolicyEdnPath",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "policyType": {
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PolicyType",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "trustLevel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TrustLevel",
           "required": true,
           "typeClasses": []
         },
-        "providerCount": {
+        "updatedAt": {
           "dataType": {
-            "type": "integer"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "ProviderCount",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "verificationScope": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VerificationScope",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.activate-authority-registry",
+      "status": "ACTIVE"
+    },
+    "evaluate-resilience-checkpoint": {
+      "apiName": "evaluate-resilience-checkpoint",
+      "description": "Run a passive-resilience coverage evaluation and update the coverage ratio and last-evaluated timestamp.",
+      "displayName": "Evaluate Resilience Checkpoint",
+      "operations": [
+        {
+          "objectTypeApiName": "ResilienceCheckpoint",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "checkpointName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CheckpointName",
+          "required": true,
+          "typeClasses": []
+        },
+        "coverageRatio": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CoverageRatio",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isPassive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsPassive",
+          "required": true,
+          "typeClasses": []
+        },
+        "lastEvaluated": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastEvaluated",
+          "required": false,
+          "typeClasses": []
+        },
+        "maturityLevel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MaturityLevel",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -331,20 +385,38 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.activate-authority-policy",
+      "rid": "ri.action.evaluate-resilience-checkpoint",
       "status": "ACTIVE"
     },
-    "freeze-legacy-service": {
-      "apiName": "freeze-legacy-service",
-      "description": "Freeze an etzhayyim legacy service into the catalogue, recording its COFOG code and marking it as non-operational.",
-      "displayName": "Freeze Legacy Service",
+    "promote-migration-status": {
+      "apiName": "promote-migration-status",
+      "description": "Advance the migration status of a service actor from pending to in-progress or migrated.",
+      "displayName": "Promote Migration Status",
       "operations": [
         {
-          "objectTypeApiName": "EtzhayyimLegacyService",
+          "objectTypeApiName": "ServiceActor",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "actorName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActorName",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "cofogCode": {
           "dataType": {
             "type": "string"
@@ -408,15 +480,6 @@
             }
           }
         },
-        "frozenAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "FrozenAt",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -452,30 +515,57 @@
             }
           }
         },
-        "hasMigrationTarget": {
+        "isImplemented": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "HasMigrationTarget",
+          "displayName": "IsImplemented",
           "required": false,
           "typeClasses": []
         },
-        "legacyServiceName": {
+        "lastUpdated": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastUpdated",
+          "required": false,
+          "typeClasses": []
+        },
+        "migrationStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LegacyServiceName",
+          "displayName": "MigrationStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "originSystem": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OriginSystem",
           "required": true,
           "typeClasses": []
         },
-        "migrationTargetId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MigrationTargetId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -498,12 +588,12 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.freeze-legacy-service",
+      "rid": "ri.action.promote-migration-status",
       "status": "ACTIVE"
     },
     "register-service-actor": {
       "apiName": "register-service-actor",
-      "description": "Register a new COFOG-coded service actor entry in the catalogue, linking it to its governance component and COFOG classification code.",
+      "description": "Create a new service actor entry in the COFOG catalogue with a specified COFOG code and origin system.",
       "displayName": "Register Service Actor",
       "operations": [
         {
@@ -512,6 +602,24 @@
         }
       ],
       "parameters": {
+        "actorName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActorName",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "cofogCode": {
           "dataType": {
             "type": "string"
@@ -610,49 +718,58 @@
             }
           }
         },
-        "implementationStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ImplementationStatus",
-          "required": false,
-          "typeClasses": []
-        },
-        "isOperational": {
+        "isImplemented": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsOperational",
+          "displayName": "IsImplemented",
           "required": false,
           "typeClasses": []
         },
-        "lastCataloguedAt": {
+        "lastUpdated": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastCataloguedAt",
+          "displayName": "LastUpdated",
           "required": false,
           "typeClasses": []
         },
-        "originType": {
+        "migrationStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OriginType",
+          "displayName": "MigrationStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "originSystem": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OriginSystem",
           "required": true,
           "typeClasses": []
         },
-        "slug": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Slug",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -677,24 +794,24 @@
       "rid": "ri.action.register-service-actor",
       "status": "ACTIVE"
     },
-    "validate-kotodama-manifest": {
-      "apiName": "validate-kotodama-manifest",
-      "description": "Run schema validation against a kotodama.jsonld manifest and update its validity status and validation timestamp.",
-      "displayName": "Validate Kotodama Manifest",
+    "validate-governance-policy": {
+      "apiName": "validate-governance-policy",
+      "description": "Recompute the SHA-256 validation digest for a governance policy and bind it to VALIDATE_AND_EXECUTE admission.",
+      "displayName": "Validate Governance Policy",
       "operations": [
         {
-          "objectTypeApiName": "KotodamaManifest",
+          "objectTypeApiName": "GovernancePolicy",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "componentCode": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ComponentCode",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -703,6 +820,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "effectiveFrom": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EffectiveFrom",
           "required": true,
           "typeClasses": []
         },
@@ -786,31 +912,40 @@
             }
           }
         },
-        "isValid": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsValid",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "manifestPath": {
+        "policyName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ManifestPath",
+          "displayName": "PolicyName",
           "required": true,
           "typeClasses": []
         },
-        "schemaVersion": {
+        "policyType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SchemaVersion",
+          "displayName": "PolicyType",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -819,15 +954,6 @@
           },
           "description": "",
           "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ValidatedAt",
           "required": false,
           "typeClasses": []
         },
@@ -841,123 +967,115 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.validate-kotodama-manifest",
+      "rid": "ri.action.validate-governance-policy",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-cofog under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
-    "ArchitectureDecisionRecord": {
+    "AuthorityRegistry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -966,21 +1084,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "governanceComponent",
+          "apiName": "governingPolicy",
           "cardinality": "ONE",
-          "displayName": "governanceComponent",
+          "displayName": "governingPolicy",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GovernanceComponent.component-has-adr.ArchitectureDecisionRecord",
-          "objectTypeApiName": "GovernanceComponent",
+          "linkTypeRid": "ri.GovernancePolicy.registered-under-authority.AuthorityRegistry",
+          "objectTypeApiName": "GovernancePolicy",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "ArchitectureDecisionRecord",
+        "apiName": "AuthorityRegistry",
         "datasources": [],
-        "description": "An ADR document within a COFOG component that records a significant architectural or governance decision.",
-        "displayName": "Architecture Decision Record",
+        "description": "A registry entry mapping a governance authority to its verification scope and trust level within a component.",
+        "displayName": "Authority Registry",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -989,48 +1107,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "acceptedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "AcceptedAt",
-            "rid": "ri.ArchitectureDecisionRecord.acceptedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "adrNumber": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "AdrNumber",
-            "rid": "ri.ArchitectureDecisionRecord.adrNumber",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "adrPath": {
+          "authorityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AdrPath",
-            "rid": "ri.ArchitectureDecisionRecord.adrPath",
+            "displayName": "AuthorityId",
+            "rid": "ri.AuthorityRegistry.authorityId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "adrTitle": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AdrTitle",
-            "rid": "ri.ArchitectureDecisionRecord.adrTitle",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AuthorityRegistry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1042,7 +1136,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.ArchitectureDecisionRecord.createdAt",
+            "rid": "ri.AuthorityRegistry.createdAt",
             "status": {
               "type": "active"
             },
@@ -1054,7 +1148,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.ArchitectureDecisionRecord.egressPermitted",
+            "rid": "ri.AuthorityRegistry.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1066,7 +1160,7 @@
               "type": "string"
             },
             "displayName": "EntityId",
-            "rid": "ri.ArchitectureDecisionRecord.entityId",
+            "rid": "ri.AuthorityRegistry.entityId",
             "status": {
               "type": "active"
             },
@@ -1078,7 +1172,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.ArchitectureDecisionRecord.executionMode",
+            "rid": "ri.AuthorityRegistry.executionMode",
             "status": {
               "type": "active"
             },
@@ -1090,157 +1184,7 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.ArchitectureDecisionRecord.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isAccepted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsAccepted",
-            "rid": "ri.ArchitectureDecisionRecord.isAccepted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.ArchitectureDecisionRecord.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.ArchitectureDecisionRecord.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.ArchitectureDecisionRecord",
-        "status": "ACTIVE",
-        "titleProperty": "entityId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "AuthorityPolicy": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "governanceComponent",
-          "cardinality": "ONE",
-          "displayName": "governanceComponent",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GovernanceComponent.component-has-policy.AuthorityPolicy",
-          "objectTypeApiName": "GovernanceComponent",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "AuthorityPolicy",
-        "datasources": [],
-        "description": "A governance policy document (policy.edn, authority-policy.edn, storage-policy.edn) that governs access and operation within a COFOG component.",
-        "displayName": "Authority Policy",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "entityId",
-        "properties": {
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.AuthorityPolicy.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.AuthorityPolicy.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "enforcedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EnforcedAt",
-            "rid": "ri.AuthorityPolicy.enforcedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.AuthorityPolicy.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.AuthorityPolicy.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.AuthorityPolicy.governanceStatus",
+            "rid": "ri.AuthorityRegistry.governanceStatus",
             "status": {
               "type": "active"
             },
@@ -1252,437 +1196,19 @@
               "type": "boolean"
             },
             "displayName": "IsActive",
-            "rid": "ri.AuthorityPolicy.isActive",
+            "rid": "ri.AuthorityRegistry.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "policyEdnPath": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PolicyEdnPath",
-            "rid": "ri.AuthorityPolicy.policyEdnPath",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "policyType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "PolicyType",
-            "rid": "ri.AuthorityPolicy.policyType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "providerCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ProviderCount",
-            "rid": "ri.AuthorityPolicy.providerCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.AuthorityPolicy.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.AuthorityPolicy.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.AuthorityPolicy",
-        "status": "ACTIVE",
-        "titleProperty": "entityId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "EtzhayyimLegacyService": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "migrationTargets",
-          "cardinality": "MANY",
-          "displayName": "migrationTargets",
-          "linkTypeRid": "ri.EtzhayyimLegacyService.legacy-service-migration.ServiceActor",
-          "objectTypeApiName": "ServiceActor",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "EtzhayyimLegacyService",
-        "datasources": [],
-        "description": "A legacy service extracted from the etzhayyim codebase, frozen as a catalogue entry with no active implementation.",
-        "displayName": "Etzhayyim Legacy Service",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "entityId",
-        "properties": {
-          "cofogCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CofogCode",
-            "rid": "ri.EtzhayyimLegacyService.cofogCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.EtzhayyimLegacyService.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.EtzhayyimLegacyService.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.EtzhayyimLegacyService.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.EtzhayyimLegacyService.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "frozenAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "FrozenAt",
-            "rid": "ri.EtzhayyimLegacyService.frozenAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.EtzhayyimLegacyService.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "hasMigrationTarget": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "HasMigrationTarget",
-            "rid": "ri.EtzhayyimLegacyService.hasMigrationTarget",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "legacyServiceName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "LegacyServiceName",
-            "rid": "ri.EtzhayyimLegacyService.legacyServiceName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "migrationTargetId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "MigrationTargetId",
-            "rid": "ri.EtzhayyimLegacyService.migrationTargetId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.EtzhayyimLegacyService.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.EtzhayyimLegacyService.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.EtzhayyimLegacyService",
-        "status": "ACTIVE",
-        "titleProperty": "entityId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "GovernanceComponent": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "serviceActors",
-          "cardinality": "MANY",
-          "displayName": "serviceActors",
-          "linkTypeRid": "ri.GovernanceComponent.cofog-code-to-service-actor.ServiceActor",
-          "objectTypeApiName": "ServiceActor",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "policies",
-          "cardinality": "MANY",
-          "displayName": "policies",
-          "linkTypeRid": "ri.GovernanceComponent.component-has-policy.AuthorityPolicy",
-          "objectTypeApiName": "AuthorityPolicy",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "manifests",
-          "cardinality": "MANY",
-          "displayName": "manifests",
-          "linkTypeRid": "ri.GovernanceComponent.component-has-manifest.KotodamaManifest",
-          "objectTypeApiName": "KotodamaManifest",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "decisionRecords",
-          "cardinality": "MANY",
-          "displayName": "decisionRecords",
-          "linkTypeRid": "ri.GovernanceComponent.component-has-adr.ArchitectureDecisionRecord",
-          "objectTypeApiName": "ArchitectureDecisionRecord",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "GovernanceComponent",
-        "datasources": [],
-        "description": "A governance component within the COFOG catalogue tree, such as the executive, civil, military, or foreign component directories.",
-        "displayName": "Governance Component",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "entityId",
-        "properties": {
-          "componentCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ComponentCode",
-            "rid": "ri.GovernanceComponent.componentCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "componentName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ComponentName",
-            "rid": "ri.GovernanceComponent.componentName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.GovernanceComponent.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.GovernanceComponent.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.GovernanceComponent.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.GovernanceComponent.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.GovernanceComponent.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "hasAuthorityRegistry": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "HasAuthorityRegistry",
-            "rid": "ri.GovernanceComponent.hasAuthorityRegistry",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "hasKotodamaManifest": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "HasKotodamaManifest",
-            "rid": "ri.GovernanceComponent.hasKotodamaManifest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "hasPolicyEdn": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "HasPolicyEdn",
-            "rid": "ri.GovernanceComponent.hasPolicyEdn",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AuthorityRegistry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1694,7 +1220,31 @@
               "type": "timestamp"
             },
             "displayName": "RegisteredAt",
-            "rid": "ri.GovernanceComponent.registeredAt",
+            "rid": "ri.AuthorityRegistry.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AuthorityRegistry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trustLevel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TrustLevel",
+            "rid": "ri.AuthorityRegistry.trustLevel",
             "status": {
               "type": "active"
             },
@@ -1706,7 +1256,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.GovernanceComponent.updatedAt",
+            "rid": "ri.AuthorityRegistry.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1718,7 +1268,19 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.GovernanceComponent.validationDigest",
+            "rid": "ri.AuthorityRegistry.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationScope": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VerificationScope",
+            "rid": "ri.AuthorityRegistry.verificationScope",
             "status": {
               "type": "active"
             },
@@ -1726,16 +1288,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.GovernanceComponent",
+        "rid": "ri.AuthorityRegistry",
         "status": "ACTIVE",
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "KotodamaManifest": {
+    "CofogClassification": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1744,21 +1306,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "governanceComponent",
+          "apiName": "classification",
           "cardinality": "ONE",
-          "displayName": "governanceComponent",
+          "displayName": "classification",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GovernanceComponent.component-has-manifest.KotodamaManifest",
-          "objectTypeApiName": "GovernanceComponent",
+          "linkTypeRid": "ri.ServiceActor.classified-by-cofog.CofogClassification",
+          "objectTypeApiName": "ServiceActor",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "KotodamaManifest",
+        "apiName": "CofogClassification",
         "datasources": [],
-        "description": "A kotodama.jsonld manifest file that declares the S-form ontology specification for a COFOG component.",
-        "displayName": "Kotodama Manifest",
+        "description": "A UN COFOG functional classification node used to categorise service actors by government function.",
+        "displayName": "COFOG Classification",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1767,12 +1329,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "componentCode": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ComponentCode",
-            "rid": "ri.KotodamaManifest.componentCode",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CofogClassification.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cofogCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CofogCode",
+            "rid": "ri.CofogClassification.cofogCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cofogLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CofogLabel",
+            "rid": "ri.CofogClassification.cofogLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cofogLevel": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CofogLevel",
+            "rid": "ri.CofogClassification.cofogLevel",
             "status": {
               "type": "active"
             },
@@ -1784,7 +1382,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.KotodamaManifest.createdAt",
+            "rid": "ri.CofogClassification.createdAt",
             "status": {
               "type": "active"
             },
@@ -1796,7 +1394,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.KotodamaManifest.egressPermitted",
+            "rid": "ri.CofogClassification.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1808,7 +1406,7 @@
               "type": "string"
             },
             "displayName": "EntityId",
-            "rid": "ri.KotodamaManifest.entityId",
+            "rid": "ri.CofogClassification.entityId",
             "status": {
               "type": "active"
             },
@@ -1820,7 +1418,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.KotodamaManifest.executionMode",
+            "rid": "ri.CofogClassification.executionMode",
             "status": {
               "type": "active"
             },
@@ -1832,43 +1430,55 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.KotodamaManifest.governanceStatus",
+            "rid": "ri.CofogClassification.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isValid": {
+          "isLeaf": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsValid",
-            "rid": "ri.KotodamaManifest.isValid",
+            "displayName": "IsLeaf",
+            "rid": "ri.CofogClassification.isLeaf",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "manifestPath": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ManifestPath",
-            "rid": "ri.KotodamaManifest.manifestPath",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CofogClassification.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "schemaVersion": {
+          "parentCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SchemaVersion",
-            "rid": "ri.KotodamaManifest.schemaVersion",
+            "displayName": "ParentCode",
+            "rid": "ri.CofogClassification.parentCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CofogClassification.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1880,19 +1490,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.KotodamaManifest.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ValidatedAt",
-            "rid": "ri.KotodamaManifest.validatedAt",
+            "rid": "ri.CofogClassification.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1904,7 +1502,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.KotodamaManifest.validationDigest",
+            "rid": "ri.CofogClassification.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1912,16 +1510,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.KotodamaManifest",
+        "rid": "ri.CofogClassification",
         "status": "ACTIVE",
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "ServiceActor": {
+    "ComponentManifest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1930,21 +1528,703 @@
       },
       "linkTypes": [
         {
-          "apiName": "governanceComponent",
-          "cardinality": "ONE",
-          "displayName": "governanceComponent",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GovernanceComponent.cofog-code-to-service-actor.ServiceActor",
-          "objectTypeApiName": "GovernanceComponent",
+          "apiName": "governingPolicies",
+          "cardinality": "MANY",
+          "displayName": "governingPolicies",
+          "linkTypeRid": "ri.ComponentManifest.governed-by-policy.GovernancePolicy",
+          "objectTypeApiName": "GovernancePolicy",
           "status": "ACTIVE"
         },
         {
-          "apiName": "legacySource",
+          "apiName": "declaringManifest",
           "cardinality": "ONE",
-          "displayName": "legacySource",
+          "displayName": "declaringManifest",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.EtzhayyimLegacyService.legacy-service-migration.ServiceActor",
-          "objectTypeApiName": "EtzhayyimLegacyService",
+          "linkTypeRid": "ri.ServiceActor.declared-in-manifest.ComponentManifest",
+          "objectTypeApiName": "ServiceActor",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ComponentManifest",
+        "datasources": [],
+        "description": "A kotodama.jsonld manifest that declares a component's identity, dependencies, and governance bindings within the COFOG catalogue tree.",
+        "displayName": "Component Manifest",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ComponentManifest.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "componentId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ComponentId",
+            "rid": "ri.ComponentManifest.componentId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ComponentManifest.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dependencyCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DependencyCount",
+            "rid": "ri.ComponentManifest.dependencyCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ComponentManifest.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ComponentManifest.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ComponentManifest.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ComponentManifest.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "hasImplementation": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "HasImplementation",
+            "rid": "ri.ComponentManifest.hasImplementation",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastSynced": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastSynced",
+            "rid": "ri.ComponentManifest.lastSynced",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "manifestVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ManifestVersion",
+            "rid": "ri.ComponentManifest.manifestVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ComponentManifest.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ComponentManifest.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ComponentManifest.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ComponentManifest.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ComponentManifest",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "GovernancePolicy": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "governedComponent",
+          "cardinality": "ONE",
+          "displayName": "governedComponent",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ComponentManifest.governed-by-policy.GovernancePolicy",
+          "objectTypeApiName": "ComponentManifest",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "registeredAuthorities",
+          "cardinality": "MANY",
+          "displayName": "registeredAuthorities",
+          "linkTypeRid": "ri.GovernancePolicy.registered-under-authority.AuthorityRegistry",
+          "objectTypeApiName": "AuthorityRegistry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "GovernancePolicy",
+        "datasources": [],
+        "description": "A policy document (EDN or ADR) that governs the admission, execution, and egress posture of service actors within a component.",
+        "displayName": "Governance Policy",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GovernancePolicy.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.GovernancePolicy.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "effectiveFrom": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EffectiveFrom",
+            "rid": "ri.GovernancePolicy.effectiveFrom",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.GovernancePolicy.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.GovernancePolicy.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.GovernancePolicy.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.GovernancePolicy.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GovernancePolicy.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "policyName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PolicyName",
+            "rid": "ri.GovernancePolicy.policyName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "policyType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PolicyType",
+            "rid": "ri.GovernancePolicy.policyType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GovernancePolicy.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.GovernancePolicy.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.GovernancePolicy.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.GovernancePolicy",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ResilienceCheckpoint": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "monitoredActor",
+          "cardinality": "ONE",
+          "displayName": "monitoredActor",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ServiceActor.monitored-by-checkpoint.ResilienceCheckpoint",
+          "objectTypeApiName": "ServiceActor",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ResilienceCheckpoint",
+        "datasources": [],
+        "description": "A checkpoint record tracking the passive-resilience coverage state of a service actor or component against ADR-defined recovery points.",
+        "displayName": "Resilience Checkpoint",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ResilienceCheckpoint.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "checkpointName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CheckpointName",
+            "rid": "ri.ResilienceCheckpoint.checkpointName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "coverageRatio": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CoverageRatio",
+            "rid": "ri.ResilienceCheckpoint.coverageRatio",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ResilienceCheckpoint.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ResilienceCheckpoint.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ResilienceCheckpoint.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ResilienceCheckpoint.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ResilienceCheckpoint.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isPassive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsPassive",
+            "rid": "ri.ResilienceCheckpoint.isPassive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastEvaluated": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastEvaluated",
+            "rid": "ri.ResilienceCheckpoint.lastEvaluated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "maturityLevel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MaturityLevel",
+            "rid": "ri.ResilienceCheckpoint.maturityLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ResilienceCheckpoint.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ResilienceCheckpoint.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ResilienceCheckpoint.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ResilienceCheckpoint.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ResilienceCheckpoint",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ServiceActor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "classifiedActors",
+          "cardinality": "MANY",
+          "displayName": "classifiedActors",
+          "linkTypeRid": "ri.ServiceActor.classified-by-cofog.CofogClassification",
+          "objectTypeApiName": "CofogClassification",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "resilienceCheckpoints",
+          "cardinality": "MANY",
+          "displayName": "resilienceCheckpoints",
+          "linkTypeRid": "ri.ServiceActor.monitored-by-checkpoint.ResilienceCheckpoint",
+          "objectTypeApiName": "ResilienceCheckpoint",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "manifestEntries",
+          "cardinality": "MANY",
+          "displayName": "manifestEntries",
+          "linkTypeRid": "ri.ServiceActor.declared-in-manifest.ComponentManifest",
+          "objectTypeApiName": "ComponentManifest",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.cofog-service-catalogue-to-repository-anchor.ServiceActor",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.cofog-service-catalogue-to-canonical-parent.ServiceActor",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1952,7 +2232,7 @@
         "aliases": [],
         "apiName": "ServiceActor",
         "datasources": [],
-        "description": "A public-service actor entry in the COFOG catalogue, representing either a legacy etzhayyim service or its TS-native migration target.",
+        "description": "A single public-service actor entry in the COFOG catalogue, either a legacy etzhayyim service or its TS-native migration target.",
         "displayName": "Service Actor",
         "icon": {
           "color": "#2D72D2",
@@ -1962,6 +2242,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "actorName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ActorName",
+            "rid": "ri.ServiceActor.actorName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ServiceActor.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "cofogCode": {
             "dataType": {
               "type": "string"
@@ -2034,60 +2338,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "implementationStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ImplementationStatus",
-            "rid": "ri.ServiceActor.implementationStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isOperational": {
+          "isImplemented": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsOperational",
-            "rid": "ri.ServiceActor.isOperational",
+            "displayName": "IsImplemented",
+            "rid": "ri.ServiceActor.isImplemented",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastCataloguedAt": {
+          "lastUpdated": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastCataloguedAt",
-            "rid": "ri.ServiceActor.lastCataloguedAt",
+            "displayName": "LastUpdated",
+            "rid": "ri.ServiceActor.lastUpdated",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "originType": {
+          "migrationStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OriginType",
-            "rid": "ri.ServiceActor.originType",
+            "displayName": "MigrationStatus",
+            "rid": "ri.ServiceActor.migrationStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "slug": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Slug",
-            "rid": "ri.ServiceActor.slug",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ServiceActor.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "originSystem": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OriginSystem",
+            "rid": "ri.ServiceActor.originSystem",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ServiceActor.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2124,54 +2440,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "cofogServiceCatalogueGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "cofogServiceCatalogueGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.cofog-service-catalogue-to-repository-anchor.ServiceActor",
+          "objectTypeApiName": "ServiceActor",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "cofogServiceCatalogueDomainItems",
+          "cardinality": "MANY",
+          "displayName": "cofogServiceCatalogueDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.cofog-service-catalogue-to-canonical-parent.ServiceActor",
+          "objectTypeApiName": "ServiceActor",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCofog",
-    "description": "Ontology for cataloguing UN COFOG-coded public-service actors, their legacy etzhayyim origins, TS-native migration targets, and governance components across the cloud-itonami workspace.",
+    "description": "Ontology for the UN COFOG-coded inventory of public-service actors, tracking legacy etzhayyim services, their TS-native migration targets, and the governance policies that bind them.",
     "displayName": "COFOG Service Actor Catalogue",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cofog-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

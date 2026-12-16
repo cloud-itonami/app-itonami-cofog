@@ -8,17 +8,23 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace validateKotodamaManifest {
+export namespace validateGovernancePolicy {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    componentCode: {
-      displayName: 'ComponentCode';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    effectiveFrom: {
+      displayName: 'EffectiveFrom';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -47,32 +53,32 @@ export namespace validateKotodamaManifest {
       nullable: false;
       type: 'string';
     };
-    isValid: {
-      displayName: 'IsValid';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    manifestPath: {
-      displayName: 'ManifestPath';
+    policyName: {
+      displayName: 'PolicyName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    schemaVersion: {
-      displayName: 'SchemaVersion';
+    policyType: {
+      displayName: 'PolicyType';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    validatedAt: {
-      displayName: 'ValidatedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -86,12 +92,14 @@ export namespace validateKotodamaManifest {
   };
 
   /**
-   * Run schema validation against a kotodama.jsonld manifest and update its validity status and validation timestamp.
+   * Recompute the SHA-256 validation digest for a governance policy and bind it to VALIDATE_AND_EXECUTE admission.
    */
   export interface Params {
-    readonly componentCode: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly effectiveFrom: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,15 +109,15 @@ export namespace validateKotodamaManifest {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isValid?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly manifestPath: ActionParam.PrimitiveType<'string'>;
+    readonly policyName: ActionParam.PrimitiveType<'string'>;
 
-    readonly schemaVersion: ActionParam.PrimitiveType<'string'>;
+    readonly policyType: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly validatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
@@ -117,68 +125,69 @@ export namespace validateKotodamaManifest {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run schema validation against a kotodama.jsonld manifest and update its validity status and validation timestamp.
+     * Recompute the SHA-256 validation digest for a governance policy and bind it to VALIDATE_AND_EXECUTE admission.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: validateKotodamaManifest.Params,
+      args: validateGovernancePolicy.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<validateKotodamaManifest.Params>,
+      args: ReadonlyArray<validateGovernancePolicy.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Run schema validation against a kotodama.jsonld manifest and update its validity status and validation timestamp.
+ * Recompute the SHA-256 validation digest for a governance policy and bind it to VALIDATE_AND_EXECUTE admission.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} componentCode
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} effectiveFrom
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isValid]
- * @param {ActionParam.PrimitiveType<"string">} manifestPath
- * @param {ActionParam.PrimitiveType<"string">} schemaVersion
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} policyName
+ * @param {ActionParam.PrimitiveType<"string">} policyType
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
- * @param {ActionParam.PrimitiveType<"timestamp">} [validatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface validateKotodamaManifest extends ActionDefinition<validateKotodamaManifest.Signatures> {
+export interface validateGovernancePolicy extends ActionDefinition<validateGovernancePolicy.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'validateKotodamaManifest';
-    description: 'Run schema validation against a kotodama.jsonld manifest and update its validity status and validation timestamp.';
-    displayName: 'Validate Kotodama Manifest';
+    apiName: 'validateGovernancePolicy';
+    description: 'Recompute the SHA-256 validation digest for a governance policy and bind it to VALIDATE_AND_EXECUTE admission.';
+    displayName: 'Validate Governance Policy';
     modifiedEntities: {
-      KotodamaManifest: {
+      GovernancePolicy: {
         created: true;
         modified: false;
       };
     };
-    parameters: validateKotodamaManifest.ParamsDefinition;
-    rid: 'ri.action.validate-kotodama-manifest';
+    parameters: validateGovernancePolicy.ParamsDefinition;
+    rid: 'ri.action.validate-governance-policy';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'validate-kotodama-manifest';
+    unsanitizedApiName: 'validate-governance-policy';
 
-    signatures: validateKotodamaManifest.Signatures;
+    signatures: validateGovernancePolicy.Signatures;
   };
-  apiName: 'validateKotodamaManifest';
+  apiName: 'validateGovernancePolicy';
   type: 'action';
-  unsanitizedApiName: 'validate-kotodama-manifest';
+  unsanitizedApiName: 'validate-governance-policy';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const validateKotodamaManifest: validateKotodamaManifest = {
-  apiName: 'validateKotodamaManifest',
+export const validateGovernancePolicy: validateGovernancePolicy = {
+  apiName: 'validateGovernancePolicy',
   type: 'action',
-  unsanitizedApiName: 'validate-kotodama-manifest',
+  unsanitizedApiName: 'validate-governance-policy',
   osdkMetadata: $osdkMetadata,
 };
